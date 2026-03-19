@@ -1,0 +1,4057 @@
+{
+  "meta": {
+    "generated": "2026-03-15T04:20:50.728Z",
+    "model": "gpt-4o",
+    "ceo_qualities": {
+      "vision_strategy": {
+        "w": 0.22,
+        "label": "Vision & Strategy",
+        "desc": "Non-obvious 10yr bets, market timing, why-now thinking, strategic direction setting"
+      },
+      "business_acumen": {
+        "w": 0.18,
+        "label": "Business Acumen",
+        "desc": "Revenue, GTM, unit-economics, pricing, commercial instinct, fundraising"
+      },
+      "execution_track": {
+        "w": 0.18,
+        "label": "Execution Track Record",
+        "desc": "What actually built/shipped/sold/scaled with hard numbers and real impact"
+      },
+      "communication_storytelling": {
+        "w": 0.15,
+        "label": "Communication & Storytelling",
+        "desc": "Investor/media narrative clarity, rallying teams, public presence"
+      },
+      "leadership_people": {
+        "w": 0.13,
+        "label": "Leadership & People",
+        "desc": "Team-building, inspiring, managing up and down, culture creation"
+      },
+      "resilience_adaptability": {
+        "w": 0.08,
+        "label": "Resilience & Adaptability",
+        "desc": "Grit under failure, pivoting smartly, learning from adversity"
+      },
+      "network_credibility": {
+        "w": 0.06,
+        "label": "Network & Credibility",
+        "desc": "Pedigree, prior blue-chip employers/investors, reputation signal"
+      }
+    },
+    "cto_qualities": {
+      "technical_depth": {
+        "w": 0.25,
+        "label": "Technical Depth",
+        "desc": "Systems/architecture mastery, beyond API wrappers, low-level command"
+      },
+      "engineering_execution": {
+        "w": 0.22,
+        "label": "Engineering Execution",
+        "desc": "Build fast and right, velocity, pragmatic delivery, cutting technical debt"
+      },
+      "systems_thinking": {
+        "w": 0.18,
+        "label": "Systems Thinking",
+        "desc": "Scale, distributed systems, reliability, clean abstractions, infra design"
+      },
+      "innovation_rd": {
+        "w": 0.15,
+        "label": "Innovation & R&D",
+        "desc": "Novel 0→1 technical inventions, research contributions, patents/papers"
+      },
+      "technical_leadership": {
+        "w": 0.12,
+        "label": "Technical Leadership",
+        "desc": "Mentoring engineers, code culture, technical hiring, engineering org building"
+      },
+      "product_eng_bridge": {
+        "w": 0.08,
+        "label": "Product-Engineering Bridge",
+        "desc": "Translating user pain → architecture decisions, product sense from code perspective"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "name": "Vihan Singh",
+      "college_id": "ASHOKA",
+      "college_norm": "Ashoka University",
+      "college_tier": "T3",
+      "nirf_rank": 999,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Vihan Singh, Ashoka University, bootstrapped Blackrose quant trading firm to $30M+ profits, co-authored VLMs paper, now building RAETH for AI training in finance, high-velocity, deep-technical, hustler.",
+      "ceo_total": 8.09,
+      "cto_total": 7.72,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 9,
+          "reason": "Demonstrated non-obvious bets with Blackrose and RAETH in emerging AI and fintech markets."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Successfully bootstrapped Blackrose to $30M+ profits, indicating strong commercial instincts."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Built and scaled a quant trading firm from a dorm room to significant profitability."
+        },
+        "communication_storytelling": {
+          "score": 8,
+          "reason": "High scores in communication and founder vibe suggest strong narrative skills."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "Founder experience implies team-building skills, but limited evidence on managing larger teams."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Bootstrapping success indicates grit and adaptability in challenging environments."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Lacks blue-chip pedigree but has strong founder credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Co-authored a VLMs paper, indicating deep technical expertise."
+        },
+        "engineering_execution": {
+          "score": 9,
+          "reason": "High-velocity execution in building profitable trading systems."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Experience in fintech suggests solid understanding of scalable systems."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Co-authored research paper and innovated in AI training for finance."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Founder role implies some leadership, but limited evidence on mentoring engineers."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Experience in translating financial needs into technical solutions."
+        }
+      },
+      "ceo_rank": 1,
+      "cto_rank": 4
+    },
+    {
+      "name": "Param Jain",
+      "college_id": "PICT-PUN",
+      "college_norm": "PICT Pune",
+      "college_tier": "T3",
+      "nirf_rank": 150,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Param Jain, PICT Pune alum, tech-founder, led Offerwall feature for Bejeweled Blitz at EA, generating $80-100K weekly revenue, scaled to 12 game titles. Built Yellow Monk venture studio, shipped MVPs for 12 startups. High-velocity, product-focused, customer-centric.",
+      "ceo_total": 7.8,
+      "cto_total": 6.97,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 8,
+          "reason": "Demonstrated ability to make strategic bets with Offerwall feature scaling."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Proven revenue generation with Offerwall and startup experience."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Successfully scaled a feature to 12 game titles with significant revenue impact."
+        },
+        "communication_storytelling": {
+          "score": 8,
+          "reason": "High human scores in communication and founder vibe indicate strong storytelling."
+        },
+        "leadership_people": {
+          "score": 8,
+          "reason": "Built and led teams across multiple ventures, indicating strong leadership."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Experience in pivoting and scaling new ventures shows adaptability."
+        },
+        "network_credibility": {
+          "score": 6,
+          "reason": "Experience with reputable companies like EA Sports, but lacks blue-chip pedigree."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Technical founder with experience in AI and web development."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "High-velocity product-focused execution with proven delivery."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Evidence of scaling features, but limited data on systems design."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Led innovative projects, but no specific research contributions noted."
+        },
+        "technical_leadership": {
+          "score": 7,
+          "reason": "Mentored teams and built engineering culture in startups."
+        },
+        "product_eng_bridge": {
+          "score": 8,
+          "reason": "Demonstrated ability to translate user needs into successful product features."
+        }
+      },
+      "ceo_rank": 2,
+      "cto_rank": 12
+    },
+    {
+      "name": "Aastha Gupta",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Aastha Gupta, ex-investment banker, founded mental health startup, scaled to INR 2,00,000 MRR in NRI therapy matchmaking, now building AI companions with 3,000+ active users. Acquired 2,500 beta users in 1.5 weeks through viral marketing. High-velocity, sales-driven.",
+      "ceo_total": 7.72,
+      "cto_total": 6,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 8,
+          "reason": "Demonstrated strategic foresight in AI and mental health markets."
+        },
+        "business_acumen": {
+          "score": 9,
+          "reason": "Scaled startup to significant MRR with effective GTM strategies."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Successfully built and scaled a startup with tangible user growth."
+        },
+        "communication_storytelling": {
+          "score": 7,
+          "reason": "High communication scores and effective viral marketing indicate strong storytelling."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "Founder vibe and team-building in startup context show leadership potential."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Pivoted from investment banking to successful startup founder."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Limited evidence of blue-chip networks or high-profile investors."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Technical flag and AI domain experience suggest solid technical foundation."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Rapid user acquisition and product development indicate strong execution."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Insufficient evidence of large-scale systems design experience."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Developed AI emotional support companion, showing innovative thinking."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Insufficient evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Successfully translated user needs into a viable AI product."
+        }
+      },
+      "ceo_rank": 3,
+      "cto_rank": 28
+    },
+    {
+      "name": "Kaushik Kumar",
+      "college_id": "IIT-RKE",
+      "college_norm": "IIT Roorkee",
+      "college_tier": "T1",
+      "nirf_rank": 5,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 1,
+      "exp_signal": "Kaushik Kumar, IIT Roorkee grad, co-founded Blockflow, architected a multi-chain blockchain API serving data across 12 chains in under 200ms, powering Circle and Router Protocol, leading to acquisition in 2025. Raised $4M+ as founding engineer at AI startups. Competitive programmer, top 100 India. Style: deep-technical, high-velocity, repeat-founder.",
+      "ceo_total": 7.45,
+      "cto_total": 8.27,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 8,
+          "reason": "Demonstrated non-obvious bets with multi-chain API architecture leading to acquisition."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Raised $4M and achieved a successful exit, indicating strong commercial instincts."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Architected a high-performance API serving 12 chains with significant impact."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Scored well in communication, indicating ability to convey ideas effectively."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "High founder vibe and team-building skills as evidenced by successful startup leadership."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Achieved a successful exit, showing adaptability and grit in a competitive market."
+        },
+        "network_credibility": {
+          "score": 6,
+          "reason": "IIT Roorkee pedigree and successful startup exit provide solid credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 9,
+          "reason": "Deep technical expertise demonstrated by architecting a complex multi-chain API."
+        },
+        "engineering_execution": {
+          "score": 9,
+          "reason": "Delivered high-velocity engineering solutions with significant technical achievements."
+        },
+        "systems_thinking": {
+          "score": 8,
+          "reason": "Designed scalable and reliable systems across multiple blockchain networks."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Created novel technical solutions in blockchain and AI domains."
+        },
+        "technical_leadership": {
+          "score": 7,
+          "reason": "Strong technical leadership as a repeat founder and CTO."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Effectively translated technical capabilities into impactful product features."
+        }
+      },
+      "ceo_rank": 4,
+      "cto_rank": 1
+    },
+    {
+      "name": "Kushagra Yadav",
+      "college_id": "BITS-PIL",
+      "college_norm": "BITS Pilani",
+      "college_tier": "T2",
+      "nirf_rank": 28,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "BITS Pilani grad Kushagra Yadav scaled Meesho's Creator Ads channel to ₹9Cr/month, leading a 12-person team to automate processes. Founded a US e-commerce company, achieving ₹1Cr+ revenue. Known for \"problem-first\" and \"user-first\" mindset, he pioneered India's first GenAI video pilot. High-velocity, sales-driven, self-learner.",
+      "ceo_total": 7.35,
+      "cto_total": 5.68,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight with GenAI video pilot and scaling Meesho's channel."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Proven revenue growth and GTM success with multiple ventures."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Scaled Meesho's channel to ₹9Cr/month and founded successful companies."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "No direct evidence of public presence or investor narrative."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "Led a 12-person team effectively in a high-growth environment."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Self-learner with a track record of pivoting and scaling businesses."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Lacks blue-chip pedigree but has entrepreneurial credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "No direct evidence of deep technical expertise beyond product management."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Led automation processes but lacks detailed technical execution evidence."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Insufficient evidence of systems architecture or infra design."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Pioneered India's first GenAI video pilot, indicating innovative thinking."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led teams but lacks evidence of technical mentorship or org building."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Strong product sense with a user-first mindset in scaling operations."
+        }
+      },
+      "ceo_rank": 5,
+      "cto_rank": 36
+    },
+    {
+      "name": "Siddansh Bohra",
+      "college_id": "BITS-PIL",
+      "college_norm": "BITS Pilani",
+      "college_tier": "T2",
+      "nirf_rank": 28,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Siddansh Bohra, B.E. EE from BITS Pilani, scaled Meesho's Warehousing-as-a-Service from 0 to 50K orders/day, making it profitable by redesigning rate cards and automating processes, saving 0.7 INR/order and 3 FTEs. Patented ML optimizer at Samsung, built agentic AI systems. Style: high-velocity, deep-technical, ambitious-builder.",
+      "ceo_total": 7.33,
+      "cto_total": 7.5,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight in scaling Meesho's service from scratch."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Proven ability to make Meesho's service profitable through innovative pricing and automation."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Successfully scaled Meesho's service to 50K orders/day with significant impact."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "High communication score suggests strong narrative skills, but no public presence evidence."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "Led significant projects at Meesho, indicating strong team-building skills."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Adapted processes at Meesho to achieve profitability, showing resilience."
+        },
+        "network_credibility": {
+          "score": 6,
+          "reason": "Experience at Samsung and Meesho provides solid credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Patented ML optimizer and built agentic AI systems indicate deep technical expertise."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "High-velocity style and successful project delivery at Meesho and Samsung."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Scaled complex systems at Meesho, but lacks explicit evidence of distributed systems expertise."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Patented ML optimizer at Samsung demonstrates strong innovation capabilities."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Evidence of leading technical projects, but no explicit mentoring or org-building evidence."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Successfully translated business needs into technical solutions at Meesho."
+        }
+      },
+      "ceo_rank": 6,
+      "cto_rank": 5
+    },
+    {
+      "name": "Aman Pandit",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": 18,
+      "work_exp_years": 6,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Aman Pandit, 18 y/o dropout, built a startup in talks for 5-figure acquisition, led GTM at SF startups with OpenAI, Scale AI researchers, scaled esports community to 50K members managing $500K prize pools, generated $200K ARR at an agency, piloted healthcare products for 2,000 people, high-velocity, entrepreneurial.",
+      "ceo_total": 7.17,
+      "cto_total": 6.12,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated ability to identify and scale emerging markets like esports."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Generated $200K ARR and led GTM strategies effectively."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Scaled an esports community to 50K members and managed $500K prize pools."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Limited evidence of public presence or investor narrative."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "Led teams in startups and managed large community events."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Successfully pivoted and scaled multiple ventures at a young age."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Lacks traditional pedigree but has worked with notable startups."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Involved with AI and deeptech but lacks evidence of deep technical mastery."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Demonstrated ability to build and scale products quickly."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Limited evidence of large-scale systems design experience."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Involved in innovative fields but lacks specific research contributions."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Has led technical teams but lacks evidence of extensive mentoring."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Effectively translated user needs into scalable community solutions."
+        }
+      },
+      "ceo_rank": 7,
+      "cto_rank": 27
+    },
+    {
+      "name": "Mukul Sharma",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Mukul Sharma, solo founder, built OTA from scratch to ₹1Cr+ revenue with 20-person team, now creating open travel API infrastructure. Developed Xperium, an event-driven CRM integrating user behavior tracking and retention engines. Style: hands-on, ambitious, deep-technical.",
+      "ceo_total": 7.01,
+      "cto_total": 6.62,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight by building an OTA and pivoting to travel API infrastructure."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Successfully grew a business to ₹1Cr revenue, indicating strong commercial instincts."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Scaled a solo-founded company to significant revenue with a 20-person team."
+        },
+        "communication_storytelling": {
+          "score": 5,
+          "reason": "Limited evidence of public presence or investor narrative skills."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Managed a 20-person team effectively, but no evidence of broader leadership impact."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Pivoted business model effectively, showing adaptability and grit."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of blue-chip affiliations or high-profile endorsements."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Deep technical involvement in building complex systems like Xperium."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Demonstrated ability to build and scale technical solutions rapidly."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Experience in developing scalable systems, but limited evidence of large-scale distributed systems."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Built innovative products but no evidence of groundbreaking technical inventions."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Led a technical team effectively, but limited evidence of broader engineering leadership."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Successfully translated user needs into technical solutions with Xperium."
+        }
+      },
+      "ceo_rank": 8,
+      "cto_rank": 22
+    },
+    {
+      "name": "Himanshu Goyal",
+      "college_id": "IIT-DEL",
+      "college_norm": "IIT Delhi",
+      "college_tier": "T1",
+      "nirf_rank": 2,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 4,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "IIT Delhi grad, 2x founder, built 4 products; PM at Navi, made business profitable via PLG; COS at IrisAgent, scaled revenue 4x to $1.5M; at Rasadhara AI, reduced motor claims TAT from 2 weeks to 1 day, secured $100k POC in 24 hours; high-velocity, execution-focused, customer-obsessed.",
+      "ceo_total": 6.84,
+      "cto_total": 6.37,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight with rapid AI claim demo development."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Scaled revenue 4x and made business profitable via PLG."
+        },
+        "execution_track": {
+          "score": 9,
+          "reason": "Built 4 products and executed a $100k POC in 24 hours."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public communication or media presence."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Scaled teams and roles but lacks detailed team-building evidence."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Pivoted effectively to reduce claims TAT significantly."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "IIT Delhi pedigree but lacks blue-chip employer experience."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Built AI products but lacks evidence of deep systems mastery."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Delivered high-velocity execution with significant impact."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Reduced TAT indicates some systems thinking but lacks depth."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Developed novel AI solutions rapidly."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led product builds but lacks evidence of mentoring engineers."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Effectively translated user needs into product architecture."
+        }
+      },
+      "ceo_rank": 9,
+      "cto_rank": 25
+    },
+    {
+      "name": "Akshat Saxena",
+      "college_id": "MIT-MNP",
+      "college_norm": "MIT Manipal",
+      "college_tier": "T3",
+      "nirf_rank": 49,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 8,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Akshat Saxena, MIT Manipal grad, co-founded Froker, achieving 100K+ downloads and ₹1Cr+ GMV before pivoting due to unit economics. Now bootstrapping KineticAge, reaching 200+ customers and ₹10L+ monthly revenue in 9 months. Experience at Flipkart, Gojek, Glovo. Style: repeat-founder, high-velocity, product-focused.",
+      "ceo_total": 6.25,
+      "cto_total": 5.62,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated ability to pivot and identify market opportunities with KineticAge."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Achieved ₹10L monthly revenue but lacks evidence of large-scale fundraising."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Successfully bootstrapped KineticAge to 200+ customers in 9 months."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or investor narrative skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Experience in team-building as a repeat founder but lacks detailed evidence."
+        },
+        "resilience_adaptability": {
+          "score": 8,
+          "reason": "Pivoted Froker due to unit economics, showing adaptability."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Experience at reputable companies but lacks high-profile endorsements."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Technical founder with experience in AI and marketplaces."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Demonstrated high-velocity product development with KineticAge."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "No specific evidence of large-scale systems design."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "Insufficient evidence of novel technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led technical teams as a founder but lacks detailed evidence of mentorship."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Product-focused founder with experience translating user needs into products."
+        }
+      },
+      "ceo_rank": 10,
+      "cto_rank": 38
+    },
+    {
+      "name": "Biswarup Sen",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Biswarup Sen, founder of Algabay AI, developed a stock prediction system with ~80% accuracy, securing ₹250,000 in Startup India funding. At Dukaan, optimized AI orchestrator algorithm, saving $120k annually by reducing token costs by 80%. Currently building Mily, an AI personal assistant. Style: deep-technical, high-velocity.",
+      "ceo_total": 6.18,
+      "cto_total": 7.72,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight with AI personal assistant and stock prediction system."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Secured funding and optimized costs, but limited evidence of broader commercial instinct."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Built and shipped impactful AI systems with measurable success."
+        },
+        "communication_storytelling": {
+          "score": 5,
+          "reason": "Solid communication skills but no evidence of public presence or media narrative."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Founder experience suggests leadership, but limited team-building evidence."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted to different roles and challenges, showing grit and learning."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of blue-chip affiliations or high-profile network."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep technical expertise demonstrated in AI and algorithm optimization."
+        },
+        "engineering_execution": {
+          "score": 9,
+          "reason": "High-velocity execution with significant cost savings and system improvements."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Optimized complex systems effectively, but limited evidence of scale."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Developed novel AI systems with high accuracy and funding success."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Founding engineer role suggests leadership, but limited mentoring evidence."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Successfully translated AI capabilities into impactful products."
+        }
+      },
+      "ceo_rank": 11,
+      "cto_rank": 3
+    },
+    {
+      "name": "Aakarshan Saxena",
+      "college_id": "IIT-DEL",
+      "college_norm": "IIT Delhi",
+      "college_tier": "T1",
+      "nirf_rank": 2,
+      "dept_norm": "Computer Science",
+      "age": 23,
+      "work_exp_years": 6,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Aakarshan Saxena, IIT Delhi CS, built AI platforms Dysclo and Legit Law, ran MahaKumbh 2025 hospitality for 1,000+ guests, generating ₹40L revenue in 3 months with 50+ guides, leveraging WhatsApp and phone calls. High-velocity, sales-driven, deep-technical.",
+      "ceo_total": 6.17,
+      "cto_total": 5.77,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated ability to identify market opportunities with AI platforms."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Generated significant revenue in a short period, indicating strong commercial instinct."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully executed large-scale hospitality operations with measurable impact."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Effective communicator with a solid score in communication and storytelling."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Managed a team of 50+ guides, but limited evidence of broader team-building."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted to diverse roles and industries, showing resilience and adaptability."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Strong educational background but lacks blue-chip employer or investor signals."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Built AI platforms, indicating solid technical depth."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Demonstrated high-velocity execution in building and scaling platforms."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Limited evidence of large-scale systems design or distributed systems expertise."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "No specific evidence of novel technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Some experience in technical leadership but limited evidence of mentoring or org building."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Effectively translated user needs into technical solutions in hospitality operations."
+        }
+      },
+      "ceo_rank": 12,
+      "cto_rank": 34
+    },
+    {
+      "name": "Samruddhi Bothara",
+      "college_id": "BITS-PIL",
+      "college_norm": "BITS Pilani",
+      "college_tier": "T2",
+      "nirf_rank": 28,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": 4,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Samruddhi Bothara, BITS CS+Economics, scaled Powerplay's ARR from $300k to $1M through retention, upselling, and AI initiatives; built DevOps tool at Razorpay for system performance; property tech focus; high-velocity, business-savvy, tech-driven.",
+      "ceo_total": 6.14,
+      "cto_total": 5.92,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic thinking by scaling ARR through AI initiatives."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Strong revenue growth and GTM experience with Powerplay."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Scaled ARR from $300k to $1M, showing effective execution."
+        },
+        "communication_storytelling": {
+          "score": 5,
+          "reason": "Solid communication skills with a score of 4, but no public presence evidence."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Experience in leading initiatives but limited evidence of team-building."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted to different roles and industries, showing flexibility."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of blue-chip employers or high-profile investors."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Built DevOps tools, indicating solid technical skills."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Delivered impactful tools at Razorpay, showing execution capability."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Limited evidence of large-scale systems design or reliability focus."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Led AI initiatives, indicating some innovation capability."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "No specific evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated ability to translate business needs into technical solutions with AI initiatives."
+        }
+      },
+      "ceo_rank": 13,
+      "cto_rank": 31
+    },
+    {
+      "name": "Riya Kandekar",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 6,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Riya Kandekar, ex-entrepreneur and startup operator, secured a $50M ARR deal at GiginAI and raised $10M at a $50M pre-product valuation; partnered with Ministry of Labour and Employment; high-velocity, sales-driven.",
+      "ceo_total": 6.13,
+      "cto_total": 4,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated strategic direction by securing a $50M ARR deal, but lacks evidence of long-term visionary bets."
+        },
+        "business_acumen": {
+          "score": 8,
+          "reason": "Strong commercial instinct evidenced by high revenue and successful fundraising."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Proven ability to execute with significant revenue growth and funding achievements."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Effective communicator with a solid score in communication, but lacks public presence evidence."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Moderate leadership scores with some team-building experience as a founder."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Demonstrated grit by achieving high sales and fundraising, but limited evidence of overcoming failures."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Limited pedigree evidence, but has partnered with a government ministry."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 4,
+          "reason": "Insufficient evidence of deep technical expertise or systems mastery."
+        },
+        "engineering_execution": {
+          "score": 4,
+          "reason": "No specific evidence of engineering execution or technical delivery."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Lacks evidence of systems thinking or infrastructure design."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "No evidence of technical innovation or research contributions."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Insufficient evidence of technical leadership or mentoring engineers."
+        },
+        "product_eng_bridge": {
+          "score": 4,
+          "reason": "No evidence of bridging product and engineering effectively."
+        }
+      },
+      "ceo_rank": 14,
+      "cto_rank": 51
+    },
+    {
+      "name": "Vinayak Agarwal",
+      "college_id": "IIT-DEL",
+      "college_norm": "IIT Delhi",
+      "college_tier": "T1",
+      "nirf_rank": 2,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Vinayak Agarwal, IIT Delhi, built InspireAI achieving 1000+ users and 2% paid conversion in 3 months, generating $10k revenue with a 2-person team. Delivered NBFC lending infrastructure in 4 months for under 10 lakhs, outperforming legacy vendors. High-velocity, user-focused, deep-technical.",
+      "ceo_total": 6.13,
+      "cto_total": 6.5,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic direction by building InspireAI from scratch with a clear market entry."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Achieved $10k revenue and 2% conversion in 3 months, indicating strong commercial instincts."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Successfully launched InspireAI with 1000+ users and rapid revenue generation."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or investor narrative skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Managed a small team effectively but lacks evidence of broader team-building."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Demonstrated grit by outperforming legacy vendors with limited resources."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "IIT Delhi background provides some pedigree, but lacks blue-chip employer experience."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Deep technical involvement in AI and fintech projects indicates strong systems knowledge."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Delivered high-velocity projects with significant technical challenges."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Built scalable solutions but lacks evidence of large-scale distributed systems expertise."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Demonstrated innovation in product development but no evidence of research contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led a small team effectively, but lacks evidence of broader engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Effectively translated user needs into technical solutions, evidenced by product success."
+        }
+      },
+      "ceo_rank": 15,
+      "cto_rank": 24
+    },
+    {
+      "name": "Hardik Shrivastava",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "IIT Bombay Mechanical Engineering graduate, led Turbo 1000 EV battery development at Euler Motors, delivering a certification-ready prototype in 8 months by resolving critical design issues. Founded InfraConnect, reducing EV charger deployment time by 20% for clients like VinFast. High-velocity, problem-solver.",
+      "ceo_total": 6.12,
+      "cto_total": 7.23,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight by founding InfraConnect to address EV infrastructure challenges."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Limited evidence of revenue generation or commercial instincts beyond technical achievements."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Successfully led the development of a certification-ready EV battery prototype in 8 months."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or investor narrative skills."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Founded a company and led teams in technical projects, indicating some leadership capability."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Resolved critical design issues under tight timelines, showing adaptability."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "IIT Bombay pedigree but lacks evidence of blue-chip employer or investor connections."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep expertise in battery technologies and hardware, evidenced by EV battery development."
+        },
+        "engineering_execution": {
+          "score": 9,
+          "reason": "High-velocity execution in delivering complex technical projects like Turbo 1000."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Some evidence of systems thinking in resolving design issues, but limited broader systems evidence."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Innovative approach in battery design and EV infrastructure, but no patents or research papers noted."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Led technical teams and projects, but limited evidence of broader engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Some product sense in reducing EV charger deployment time, but limited broader evidence."
+        }
+      },
+      "ceo_rank": 16,
+      "cto_rank": 7
+    },
+    {
+      "name": "Vishal Agarwal",
+      "college_id": "ASHOKA",
+      "college_norm": "Ashoka University",
+      "college_tier": "T3",
+      "nirf_rank": 999,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Vishal Agarwal, Washington University CS grad, built Space AI, an AI-driven marketing automation platform integrating with Instagram and LinkedIn, enhancing business workflows. Early engineer at YC-backed Flutterflow. Style: product-focused, full-stack, ambitious.",
+      "ceo_total": 6.11,
+      "cto_total": 5.78,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Built Space AI with strategic integration into social media platforms."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Founder experience with a focus on AI-driven marketing solutions."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Successfully launched Space AI but lacks disclosed metrics."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Strong human scores in communication and founder vibe."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "High scores in coachability and energy indicate strong leadership potential."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Founder experience suggests adaptability but lacks adversity examples."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Experience at YC-backed Flutterflow but lacks blue-chip pedigree."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Early engineer at Flutterflow with a focus on full-stack development."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Built and launched a functional AI platform."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Experience in integrating systems but lacks evidence of large-scale systems design."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Developed an AI-driven platform indicating innovative capability."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "No direct evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Demonstrated ability to translate user needs into product features with Space AI."
+        }
+      },
+      "ceo_rank": 17,
+      "cto_rank": 33
+    },
+    {
+      "name": "Gauresh Garg",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Gauresh Garg founded a content creator platform, building an affiliate network of 150+ creators in 2 weeks. Worked with 24 brands, contributing to $1.6M direct and $6M attributable revenue. Enabled a D2C brand to achieve 46% revenue growth in 3 months, reaching ₹6.4M/month. Style: high-velocity, sales-driven.",
+      "ceo_total": 6.07,
+      "cto_total": 4.08,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated ability to identify growth opportunities with D2C brand success."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Strong revenue generation and GTM skills evidenced by $7.6M revenue."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Successfully built an affiliate network and drove significant revenue growth."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Effective communication skills with a score of 4 in human assessment."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Limited evidence of team-building beyond initial founder role."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "High-velocity style indicates adaptability in fast-paced environments."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Insufficient evidence of pedigree or blue-chip affiliations."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 4,
+          "reason": "No evidence of deep technical expertise or systems mastery."
+        },
+        "engineering_execution": {
+          "score": 4,
+          "reason": "Insufficient evidence of engineering execution capabilities."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "No data on systems design or scalability experience."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "No evidence of technical innovation or research contributions."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring or technical team leadership."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Some product sense inferred from sales-driven approach."
+        }
+      },
+      "ceo_rank": 18,
+      "cto_rank": 49
+    },
+    {
+      "name": "Dhruv Chauhan",
+      "college_id": "IIT-HYD",
+      "college_norm": "IIT Hyderabad",
+      "college_tier": "T1",
+      "nirf_rank": 8,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": 5,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Dhruv Chauhan, IIIT Hyderabad CS, built and maintained Messari's DeFi analytics framework covering 200+ protocols, powering platforms like Messari and DefiLlama. Founded a blockchain data services company. Style: deep-technical, systems-focused, open-source leader.",
+      "ceo_total": 6.05,
+      "cto_total": 7.82,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated foresight in DeFi analytics, but lacks broader market timing evidence."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Founded a company but no disclosed revenue or commercial metrics."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Built and maintained a significant DeFi framework, but lacks hard impact numbers."
+        },
+        "communication_storytelling": {
+          "score": 7,
+          "reason": "Rated highly in communication, indicating strong narrative skills."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Founder experience suggests leadership, but team-building evidence is limited."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "No specific evidence of overcoming adversity or pivoting."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Strong educational background but lacks blue-chip employer experience."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 9,
+          "reason": "Deep technical expertise in DeFi systems and open-source leadership."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Successfully maintained a complex analytics framework with high velocity."
+        },
+        "systems_thinking": {
+          "score": 8,
+          "reason": "Demonstrated ability to design scalable systems for DeFi protocols."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Innovative in DeFi analytics but lacks evidence of broader technical inventions."
+        },
+        "technical_leadership": {
+          "score": 7,
+          "reason": "Led open-source projects, indicating strong technical mentorship."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Some evidence of translating technical work into product impact, but limited."
+        }
+      },
+      "ceo_rank": 19,
+      "cto_rank": 2
+    },
+    {
+      "name": "Harsh Chauhan",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Harsh Chauhan, IIT Bombay grad, built a data pipeline at Qube Research handling ~2B records, achieving a Sharpe ratio of 1.52. Increased startup revenue by ~30% through strategic business development. Developed a cross-border sourcing platform, engaging with investors like Nexus and Accel. Style: quantitative, product-focused, operational problem-solver.",
+      "ceo_total": 6.03,
+      "cto_total": 6.6,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic foresight with a 30% revenue increase through business development."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Increased startup revenue by 30% and engaged with top investors, showing strong commercial instinct."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Built a data pipeline handling 2B records with a Sharpe ratio of 1.52, indicating significant execution capability."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or narrative clarity."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Founded a startup, indicating some leadership experience, but no detailed evidence of team-building."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Evidence of operational problem-solving, but no specific examples of overcoming adversity."
+        },
+        "network_credibility": {
+          "score": 6,
+          "reason": "Engagement with Nexus and Accel investors suggests credible network connections."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Built a complex data pipeline, indicating strong technical depth."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Successfully delivered a high-impact technical project with measurable results."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Handled large-scale data systems, showing good systems thinking."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "No specific evidence of novel technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Founded a startup, suggesting some leadership, but lacks detailed evidence of mentoring engineers."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated product sense by increasing revenue through strategic business development."
+        }
+      },
+      "ceo_rank": 20,
+      "cto_rank": 23
+    },
+    {
+      "name": "Priyanka Sahni",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 4,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Priyanka Sahni co-founded Ruca Naturals, an ayurvedic skincare brand, achieving consistent revenue growth and engaging 500+ customers while working full-time in biotech. At ReCode Therapeutics, led 5+ cross-functional projects, producing publishable science. Demonstrates high-velocity execution, resilience, and versatile generalist skills.",
+      "ceo_total": 6.02,
+      "cto_total": 5.04,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic direction by co-founding a niche brand in a competitive market."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Achieved consistent revenue growth with limited user base, indicating basic commercial instinct."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully built and scaled a skincare brand while managing biotech projects."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Effective communication skills as evidenced by high human scores."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Led cross-functional projects and co-founded a company, showing team-building ability."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Balanced multiple roles and demonstrated resilience in building a startup."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Experience at reputable biotech firms but lacks high-profile network signals."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "Solid technical background as a scientist but lacks evidence of deep systems mastery."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Led multiple projects with publishable outcomes, indicating effective execution."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Insufficient evidence of large-scale systems design experience."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Involved in research with publishable results but no evidence of groundbreaking innovation."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led projects but lacks evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Demonstrated ability to translate user needs into product decisions at Ruca Naturals."
+        }
+      },
+      "ceo_rank": 21,
+      "cto_rank": 42
+    },
+    {
+      "name": "Pranjal Dixit",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 6,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Pranjal Dixit scaled Blitz's Quick Commerce to $1M+ ARR and EBITDA profit in 9 months across 8 cities. Operator with 6+ years in Edtech, E-commerce, Quick Commerce. Master generalist, high-velocity, growth-focused.",
+      "ceo_total": 5.99,
+      "cto_total": 4,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Scaled a business quickly, indicating strategic direction setting."
+        },
+        "business_acumen": {
+          "score": 7,
+          "reason": "Demonstrated strong revenue growth and profitability in a short time."
+        },
+        "execution_track": {
+          "score": 8,
+          "reason": "Achieved $1M+ ARR and profitability in 9 months across 8 cities."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "No evidence of public presence or narrative clarity."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Managed a business unit but no detailed evidence of team-building."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted quickly to scale a new business model."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of pedigree or reputation signal."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 4,
+          "reason": "No evidence of technical systems or architecture mastery."
+        },
+        "engineering_execution": {
+          "score": 4,
+          "reason": "No evidence of engineering delivery or technical debt management."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "No evidence of systems design or scalability expertise."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "No evidence of technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring engineers or building engineering culture."
+        },
+        "product_eng_bridge": {
+          "score": 4,
+          "reason": "No evidence of translating user pain into technical decisions."
+        }
+      },
+      "ceo_rank": 22,
+      "cto_rank": 50
+    },
+    {
+      "name": "Sparsh Badjate",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Sparsh Badjate, IIT Bombay student, built algorithmic pipelines for land records and satellite imagery, securing a ₹1.5 crore contract and DoLR recognition; founding engineer at Terrastack, expanded geospatial stack to 7 states; interned as quantitative researcher at Morgan Stanley; \"deep-technical\", \"high-impact\".",
+      "ceo_total": 5.91,
+      "cto_total": 6.75,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight by securing a significant contract in a niche domain."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Secured a ₹1.5 crore contract, indicating some commercial instinct."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Built impactful algorithmic pipelines with tangible outcomes."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public narrative or team rallying skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Founding roles suggest some leadership but no detailed evidence provided."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted to different roles and industries, showing some resilience."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "IIT Bombay and Morgan Stanley provide some pedigree but limited broader network evidence."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep technical involvement in building complex algorithmic systems."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Successfully executed technical projects with significant impact."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Expanded geospatial stack across multiple states, indicating some systems thinking."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Developed novel solutions in land record reconciliation with satellite imagery."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Founding engineer role suggests leadership but lacks detailed evidence."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated ability to translate technical solutions into business value."
+        }
+      },
+      "ceo_rank": 23,
+      "cto_rank": 20
+    },
+    {
+      "name": "Ever Bright Chakma",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Ever Bright Chakma, founder of Circonomy Labs, developed a technical fabric from pineapple waste with zero capital, uniting 65 farmers into a cooperative in Northeast India. Focused on circular economy, product lifecycle, and GHG protocols. Style: \"resourceful\", \"impact-driven\", \"innovative\".",
+      "ceo_total": 5.69,
+      "cto_total": 5.43,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated foresight in circular economy and product lifecycle innovation."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "Limited evidence of revenue generation or fundraising experience."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Successfully developed a product and organized a cooperative with 65 farmers."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "High communication score suggests strong narrative skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Moderate founder vibe but managed to unite farmers into a cooperative."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Resourceful and impact-driven approach with zero capital."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Insufficient evidence of pedigree or blue-chip connections."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Developed a technical fabric from scratch, indicating solid technical skills."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Built a product with limited resources, but scale is unclear."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Focus on product lifecycle and GHG protocols shows some systems thinking."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Innovative use of pineapple waste to create a new fabric."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Insufficient evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Demonstrated ability to translate circular economy concepts into a product."
+        }
+      },
+      "ceo_rank": 24,
+      "cto_rank": 39
+    },
+    {
+      "name": "Harsh Solanki",
+      "college_id": "BITS-PIL",
+      "college_norm": "BITS Pilani",
+      "college_tier": "T2",
+      "nirf_rank": 28,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Harsh Solanki, BITS Pilani Chemical Engineering, founded an aerospace startup designing India's first private ramjet engine, secured NIDHI PRAYAS grant, presented to DRDO leadership, deep-technical, solo-founder.",
+      "ceo_total": 5.65,
+      "cto_total": 6.9,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight by founding an aerospace startup with a unique product."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Limited evidence of commercial instincts or revenue generation."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Successfully designed and prototyped a ramjet engine, but lacks broader impact metrics."
+        },
+        "communication_storytelling": {
+          "score": 5,
+          "reason": "Scored well in communication but lacks evidence of public narrative skills."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "Insufficient evidence of team-building or managing large teams."
+        },
+        "resilience_adaptability": {
+          "score": 7,
+          "reason": "Secured grants and presented to DRDO, indicating resilience and adaptability."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Good educational background but lacks blue-chip employer experience."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep technical expertise demonstrated by designing a complex aerospace engine."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Successfully executed a technically challenging project with limited resources."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Evidence of systems thinking in aerospace design, but lacks large-scale system experience."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Innovated with a novel ramjet engine design, securing research grants."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Limited evidence of mentoring or leading engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated ability to translate technical innovation into product development."
+        }
+      },
+      "ceo_rank": 25,
+      "cto_rank": 13
+    },
+    {
+      "name": "Ashish Shroti",
+      "college_id": "IIT-MAD",
+      "college_norm": "IIT Madras",
+      "college_tier": "T1",
+      "nirf_rank": 1,
+      "dept_norm": "Cyber Physical Systems",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Senior AI Engineer at Dexian, IIT Madras alum, co-founded Team Abhyuday, leading it to Asia's No.1 and 11th globally at Spaceport America Cup, raised ₹1.7M sponsorship, expertise in LLMs, PINNs, and cybersecurity, high-velocity, research-driven.",
+      "ceo_total": 5.59,
+      "cto_total": 6.79,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic foresight in leading Team Abhyuday to top rankings."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Raised significant sponsorship but lacks broader commercial experience."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Successfully led a team to international recognition with tangible results."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public narrative or media engagement skills."
+        },
+        "leadership_people": {
+          "score": 7,
+          "reason": "Proven ability to lead and inspire a high-performing team in a competitive environment."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted to challenges in competitive settings, but limited broader adversity evidence."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Strong academic and technical background, but lacks blue-chip employer experience."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Expertise in LLMs, PINNs, and cybersecurity indicates deep technical mastery."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "High-velocity, research-driven execution in AI and deeptech domains."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Experience in complex systems but lacks evidence of large-scale infrastructure design."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Co-founded a leading team with innovative technical contributions."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Led a successful technical team but lacks evidence of broader engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Limited evidence of translating user needs into product architecture decisions."
+        }
+      },
+      "ceo_rank": 26,
+      "cto_rank": 16
+    },
+    {
+      "name": "Dr. Abhinav Ram Aurange",
+      "college_id": "AIIMS-DEL",
+      "college_norm": "AIIMS New Delhi",
+      "college_tier": "T1",
+      "nirf_rank": 10,
+      "dept_norm": null,
+      "age": 24,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Dr. Abhinav Ram Aurange, MBBS AIIMS New Delhi, founded Care Diabetics and BrahmaRx AI, integrating AI-enabled EHR for clinical trials and hospitals. As COO, led Ramatroban trials, managing partnerships and fundraising. High-velocity, innovation-driven, early leadership in biotech.",
+      "ceo_total": 5.55,
+      "cto_total": 5.28,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated early leadership in biotech with strategic direction in AI-enabled EHR."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Led fundraising and partnerships in biotech, indicating solid commercial instincts."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "No hard numbers disclosed on what was scaled or sold."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Limited evidence on public presence or investor narrative clarity."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Managed partnerships and teams as COO, but team-building specifics are unclear."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Led drug-repurposing efforts, suggesting adaptability in biotech."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "AIIMS pedigree is strong, but lacks blue-chip employer or investor signals."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Founded AI-driven companies, indicating solid technical foundation."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Evidence of building AI systems, but execution speed and quality are unclear."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Involved in AI-enabled EHR, but scale and reliability details are missing."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Founded companies with novel AI applications in healthcare."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Insufficient evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Integrated AI in healthcare, but user pain translation specifics are unclear."
+        }
+      },
+      "ceo_rank": 27,
+      "cto_rank": 41
+    },
+    {
+      "name": "Anirudh Singh",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Anirudh Singh, AI researcher and founder, built ASR Aviation, a platform centralizing private aviation services, leading a cross-functional team from concept to execution. Known for deep-technical expertise, product vision, and strong leadership.",
+      "ceo_total": 5.54,
+      "cto_total": 5.95,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated strategic foresight by centralizing private aviation services."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Limited evidence of revenue generation and commercial instincts."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Successfully built and launched ASR Aviation platform."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or investor narrative skills."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Led a cross-functional team from concept to execution."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "No specific evidence of overcoming significant adversity."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Lack of information on pedigree or blue-chip affiliations."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Known for deep-technical expertise in AI and deeptech domains."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Executed the build of a complex aviation platform."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Limited evidence on scale and distributed systems expertise."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Built a novel platform centralizing aviation services."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led technical teams but no evidence of mentoring or org building."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated product vision translating into technical execution."
+        }
+      },
+      "ceo_rank": 28,
+      "cto_rank": 29
+    },
+    {
+      "name": "Aman Kumar",
+      "college_id": "IIIT-BLR",
+      "college_norm": "IIIT Bangalore",
+      "college_tier": "T2",
+      "nirf_rank": 120,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Aman Kumar, IIIT Bangalore CSE '23, works at ThoughtSpot on memory optimizations and multi-tenant architectures. Built a 3D visual grounding model for object localization and an Agentic AI Trading Floor for autonomous trading decisions. Runs The House of the Drip, generating ₹70-80K/month. Developing an AI-native dating platform. Style: AI-focused, entrepreneurial, innovative.",
+      "ceo_total": 5.49,
+      "cto_total": 7.08,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrates forward-thinking with AI-native dating platform and Agentic AI Trading Floor."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Limited revenue generation from current ventures indicates room for growth in commercial instincts."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Successfully built and runs a business generating ₹70-80K/month."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or investor narrative clarity."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Founded and leads a business, but no evidence of larger team management."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Entrepreneurial ventures suggest adaptability and learning from challenges."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Limited pedigree and reputation signals from current roles."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Strong technical projects like 3D visual grounding model and memory optimizations."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Demonstrates ability to build and deliver complex AI systems."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Experience with multi-tenant architectures and scalable AI models."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Developed novel 3D visual grounding model with significant technical innovation."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Limited evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Shows ability to translate AI capabilities into product features like autonomous trading."
+        }
+      },
+      "ceo_rank": 29,
+      "cto_rank": 11
+    },
+    {
+      "name": "Khushi Agarwal",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": "Architecture",
+      "age": null,
+      "work_exp_years": 7,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Khushi Agarwal, architecture and project management background, built a computational plugin for environmental analysis used in 30+ projects. Managed $100M+ portfolio in family construction business, coordinating 2,000+ team members. High-velocity, complexity-driven, practical solutions.",
+      "ceo_total": 5.46,
+      "cto_total": 5.37,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated strategic thinking in developing a computational plugin for environmental analysis."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Managed a $100M+ portfolio, indicating solid commercial instincts."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully implemented a plugin used in 30+ projects, showing execution capability."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or narrative clarity."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Coordinated 2,000+ team members, indicating strong team management skills."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Handled complex projects, but no specific evidence of overcoming adversity."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Lacks evidence of pedigree or blue-chip affiliations."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "Developed a technical plugin, but lacks evidence of deep systems mastery."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Delivered a high-impact plugin efficiently across multiple projects."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Handled complexity in construction projects, but lacks evidence of large-scale systems design."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Created a novel computational plugin for environmental analysis."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Managed technical projects, but lacks evidence of mentoring or org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Translated environmental analysis needs into a technical solution, but lacks broader product sense evidence."
+        }
+      },
+      "ceo_rank": 30,
+      "cto_rank": 40
+    },
+    {
+      "name": "Jay Marvaniya",
+      "college_id": "IIT-KGP",
+      "college_norm": "IIT Kharagpur",
+      "college_tier": "T1",
+      "nirf_rank": 6,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Jay Marvaniya, IIT Kharagpur Mechanical Engineering graduate, built a capital allocation tool at Meesho driving 70%+ order growth in 3 months, awarded Most Performing Senior Associate. Bootstrapped a web services venture to ₹5L revenue. High-velocity, deep-technical, systems thinker.",
+      "ceo_total": 5.41,
+      "cto_total": 5.95,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated strategic thinking with 70% order growth but lacks long-term vision evidence."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Successfully bootstrapped a venture and led P&L, indicating solid commercial instincts."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Proven track record with significant order growth and revenue generation."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or investor narrative skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Awarded for performance but lacks evidence of broader team-building skills."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Adapted to drive growth in a new category, showing resilience."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Limited evidence of pedigree or blue-chip network connections."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Deep technical skills evidenced by building a capital allocation tool."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "High-velocity execution with significant impact at Meesho."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Demonstrated systems thinking with order growth but lacks scale evidence."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Built innovative tools but no evidence of groundbreaking R&D contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Recognized for performance but lacks evidence of mentoring or org building."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Effectively translated business needs into technical solutions at Meesho."
+        }
+      },
+      "ceo_rank": 31,
+      "cto_rank": 30
+    },
+    {
+      "name": "Nimesh Cheedella",
+      "college_id": "IIT-MAD",
+      "college_norm": "IIT Madras",
+      "college_tier": "T1",
+      "nirf_rank": 1,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 3,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Nimesh Cheedella, MS at IIT Madras, built EXIRA.io, a tokenization platform for energy efficiency markets, securing a $25K USDC grant and executing a $375K pilot on Solana. Engineered core banking infrastructure at Temenos for millions of users. Developed GenAI systems at Google and ICAR-IIOR. Style: deep-technical, research-driven.",
+      "ceo_total": 5.4,
+      "cto_total": 6.78,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Demonstrated foresight with EXIRA.io in emerging energy markets."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Secured a $25K grant but lacks broader commercial experience."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Executed a $375K pilot, showing capability to deliver projects."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public narrative or team rallying skills."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "No clear evidence of team-building or leadership roles."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Pivoted to new domains but lacks evidence of overcoming major failures."
+        },
+        "network_credibility": {
+          "score": 6,
+          "reason": "Experience at Google and Temenos provides some credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep technical expertise demonstrated in AI and core banking systems."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Successfully built and executed complex systems at scale."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Engineered scalable systems at Temenos and Google."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Innovated with EXIRA.io but lacks broader research contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "No evidence of mentoring or leading engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated ability to translate technical solutions into product outcomes with EXIRA.io."
+        }
+      },
+      "ceo_rank": 32,
+      "cto_rank": 17
+    },
+    {
+      "name": "Chitranshu Wagh",
+      "college_id": "IIT-MAD",
+      "college_norm": "IIT Madras",
+      "college_tier": "T1",
+      "nirf_rank": 1,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Chitranshu Wagh, IIT Madras, built an AI-driven marketing engine at Stimuler automating Meta/Google ad asset creation, significantly reducing production time. Experience at YC-backed Kluso and Swiggy. Style: versatile generalist, high-velocity, leadership.",
+      "ceo_total": 5.35,
+      "cto_total": 5.8,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic thinking with AI-driven marketing engine creation."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Experience in business and marketing roles but lacks disclosed metrics."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully built and implemented an AI-driven marketing engine."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public communication or storytelling skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Versatile generalist with leadership style but lacks detailed team-building evidence."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No specific evidence of resilience or adaptability under adversity."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "IIT Madras pedigree and experience at YC-backed Kluso provide some credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Built a technically complex AI-driven marketing engine."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "High-velocity style with successful delivery of AI solution."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Some evidence of systems thinking in AI-driven workflows."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Created an innovative AI solution for marketing automation."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Insufficient evidence of mentoring or technical leadership roles."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated ability to translate marketing needs into technical solutions."
+        }
+      },
+      "ceo_rank": 33,
+      "cto_rank": 32
+    },
+    {
+      "name": "Tejesh Vaish",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Tejesh Vaish, founding team at Simbian.ai, built AI SOC platform infrastructure serving Visa, Infosys, SoftBank. At Abacus.ai, led team building data connectors processing 50TB+/month, async LLM APIs with 10K+ daily interactions, closed $600K deal with MS Teams app. High-velocity, deep-technical.",
+      "ceo_total": 5.31,
+      "cto_total": 7.2,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Limited evidence of long-term strategic vision beyond technical achievements."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Closed a $600K deal, indicating some commercial instinct."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Built AI SOC platform and led team at Abacus.ai with significant technical impact."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of public presence or narrative clarity."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Led a team at Abacus.ai but no evidence of broader team-building or culture creation."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No specific evidence of overcoming adversity or pivoting."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Worked with notable companies like Visa and Infosys, but lacks broader pedigree signal."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Demonstrated deep technical expertise in AI and infrastructure."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Led high-velocity projects with significant data processing capabilities."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Built scalable systems for large data volumes and async APIs."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Designed a novel MS Teams app but lacks broader research contributions."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Led engineering teams but limited evidence of mentoring or org building."
+        },
+        "product_eng_bridge": {
+          "score": 7,
+          "reason": "Closed a deal with a product-centric approach, indicating product sense."
+        }
+      },
+      "ceo_rank": 34,
+      "cto_rank": 9
+    },
+    {
+      "name": "Naveen Venkat",
+      "college_id": "NIT-KAR",
+      "college_norm": "NITK Surathkal",
+      "college_tier": "T2",
+      "nirf_rank": 24,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Naveen Venkat, AI engineer and entrepreneur, founded ArchGen AI to automate semiconductor design. Built RTLViz MCP, an RTL visualization tool with 10K+ downloads. Formerly at AB InBev, developed ML solutions for retail analytics. B.Tech from NITK. Style: deep-technical, high-impact, innovative.",
+      "ceo_total": 5.3,
+      "cto_total": 6.9,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Founded ArchGen AI with a focus on automating semiconductor design, indicating strategic foresight."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Limited evidence of revenue generation or commercial instincts beyond technical product development."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully developed and launched RTLViz MCP with 10K+ downloads, demonstrating execution capability."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Communication score of 3 suggests room for improvement in storytelling and public presence."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "Founder vibe score of 2 indicates potential challenges in team-building and leadership."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "No specific evidence of resilience or adaptability, but founding a company suggests some level of grit."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "NITK background and experience at AB InBev provide moderate credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Demonstrated deep technical expertise in AI and semiconductor design with innovative tool development."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Built and shipped a high-impact technical product with significant user adoption."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Experience in AI and ML suggests some systems thinking, but limited evidence on large-scale systems."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Developed a novel RTL visualization tool, indicating strong innovation capabilities."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Insufficient evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Experience in developing ML solutions suggests some ability to translate user needs into technical solutions."
+        }
+      },
+      "ceo_rank": 35,
+      "cto_rank": 14
+    },
+    {
+      "name": "Yashraj Shukla",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Yashraj Shukla, ex-Observe.AI engineer, built voice agent pipelines for Uber/Airbnb/Doordash, indie hacker with 7 Product Hunt launches, secured $2.5M Govt. contract, developed Fivetran alternative, saved $25k/month with in-house SaaS replacements, high-velocity, deep-technical.",
+      "ceo_total": 5.28,
+      "cto_total": 6.3,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated strategic thinking by securing a $2.5M government contract."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Experience in sales and GTM with a successful government contract."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Built voice agent pipelines for major companies and launched multiple products."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Average human score in communication, no strong evidence of public presence."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "Limited evidence of team-building or managing large teams."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "High-velocity indie hacker with multiple product launches indicates adaptability."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of blue-chip employers or high-profile investors."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Deep technical experience with AI and SaaS, and developed a Fivetran alternative."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "High-velocity execution with significant cost savings and product launches."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Experience in building scalable systems for major companies."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Innovative in creating SaaS replacements but no evidence of patents or research."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Insufficient evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Successfully translated user needs into technical solutions for major clients."
+        }
+      },
+      "ceo_rank": 36,
+      "cto_rank": 26
+    },
+    {
+      "name": "Saksham Agrawal",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": 8,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Saksham Agrawal, software engineer with 8 years experience, built Ryumem, a persistent memory layer for AI, and DynamoGuard at DynamoAI, used by Experian, Intel, Lenovo, Qualcomm. Scaled Edra Labs' data platform to 1M+ pages, 10M+ datapoints. Cut deployment time by 25% using Pulumi and Kubernetes. High-velocity, deep-technical, systems-focused.",
+      "ceo_total": 5.27,
+      "cto_total": 7.45,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Limited evidence of strategic vision beyond technical scaling."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No disclosed metrics or evidence of business acumen."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully scaled data platform and reduced deployment time."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "High communication score, but no public narrative evidence."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Evidence of team lead role but limited broader leadership impact."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "No specific evidence of resilience or adaptability."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of blue-chip network or high-profile endorsements."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Demonstrated deep technical expertise in AI and systems."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Proven ability to execute and scale complex systems efficiently."
+        },
+        "systems_thinking": {
+          "score": 8,
+          "reason": "Strong evidence of systems-focused thinking and scaling."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Built novel systems like Ryumem and DynamoGuard."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Led technical teams but limited evidence of broader org building."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Some evidence of translating technical work into product impact."
+        }
+      },
+      "ceo_rank": 37,
+      "cto_rank": 6
+    },
+    {
+      "name": "Atharva Arya",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Atharva Arya, open source maintainer of TARDIS, built Soroban Labs, an AI platform for educational simulations, launched in 2025. GSoC participant and mentor, deeply curious, high-velocity builder, never joined corporate.",
+      "ceo_total": 5.23,
+      "cto_total": 6.76,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 7,
+          "reason": "Built Soroban Labs with a forward-thinking AI focus."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No evidence of revenue or commercial instinct provided."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Successfully launched Soroban Labs, indicating execution capability."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of investor or media narrative skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Experience as a mentor suggests some leadership ability."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "GSoC participation and founding a startup indicate adaptability."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No blue-chip affiliations or high-profile investors mentioned."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Open source maintainer and AI platform builder show strong technical skills."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "High-velocity builder with a track record of launching products."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Built an AI platform, suggesting some systems thinking ability."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Developed an innovative AI platform for educational simulations."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Mentoring in GSoC indicates some technical leadership skills."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Insufficient evidence of translating user needs into architecture decisions."
+        }
+      },
+      "ceo_rank": 38,
+      "cto_rank": 18
+    },
+    {
+      "name": "Chaitanya Keshri",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Chaitanya Keshri, Aerospace Engineering student at IIT Bombay, developed a 6-DOF re-entry flight simulator used by Serendipity Space for DGCA and IN-SPACe discussions. Led IIT Bombay team in neural-network-augmented aerodynamic solver project. Interned at Gulfstream Aerospace. \"Deep-technical\", \"researcher\".",
+      "ceo_total": 5.19,
+      "cto_total": 7.2,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic thinking in aerospace projects, but lacks market timing evidence."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No evidence of commercial instinct or revenue generation experience."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Successfully led technical projects but lacks hard numbers on impact."
+        },
+        "communication_storytelling": {
+          "score": 6,
+          "reason": "Strong communication skills noted, but no public presence evidence."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Led a team at IIT Bombay, but broader team-building evidence is limited."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Technical projects imply problem-solving, but no adversity evidence."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Strong academic background, but lacks blue-chip employer connections."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep technical expertise in aerospace and machine learning."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Led and executed complex technical projects efficiently."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Developed a sophisticated flight simulator indicating strong systems thinking."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Created novel technical solutions like the 6-DOF flight simulator."
+        },
+        "technical_leadership": {
+          "score": 6,
+          "reason": "Led a technical team but lacks broader organizational leadership evidence."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Translates technical solutions to practical aerospace applications."
+        }
+      },
+      "ceo_rank": 39,
+      "cto_rank": 8
+    },
+    {
+      "name": "Surya Maddula",
+      "college_id": "IIM-BLR",
+      "college_norm": "IIM Bangalore",
+      "college_tier": "T1",
+      "nirf_rank": 15,
+      "dept_norm": null,
+      "age": 18,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Surya Maddula, Columbia/IIMB, built product architecture and data flow in 6 weeks, secured Indian patent in 8 months, published internationally, advisor at EVM Capital, high-velocity, deep-technical.",
+      "ceo_total": 5.12,
+      "cto_total": 6.7,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic foresight with patent and international publication."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "Insufficient evidence of revenue or commercial instinct."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Built product architecture and secured patent in a short timeframe."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "No evidence of investor or media narrative skills."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "No evidence of team-building or management experience."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Patent achievement suggests some resilience but lacks adversity context."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Association with IIMB and Columbia provides some credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "High-velocity, deep-technical work with patents and publications."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Demonstrated ability to build and deliver technical solutions quickly."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Built product architecture, indicating some systems thinking."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Secured patent and published internationally, showing innovation."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Some evidence of translating research into product architecture."
+        }
+      },
+      "ceo_rank": 40,
+      "cto_rank": 21
+    },
+    {
+      "name": "Saarthak Laturiya",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Saarthak Laturiya, Electrical Engineering student at IIT Bombay, interned at McKinsey & Co, securing a PPO by solving large-scale supply-chain issues. As an Investment Fellow at Shastra VC, gained insights into early-stage startups. Led high-pressure initiatives at Mood Indigo, demonstrating persistence and execution under ambiguity. Style: high-velocity, resourceful, strategic.",
+      "ceo_total": 5.09,
+      "cto_total": 4,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated strategic thinking in securing a PPO by solving supply-chain issues."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Experience in investment and consulting indicates solid commercial instincts."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Led initiatives at Mood Indigo but lacks hard numbers on impact."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Good communication skills but no evidence of public presence or media narrative."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Led high-pressure initiatives but lacks evidence of team-building or culture creation."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Demonstrated persistence under ambiguity but lacks evidence of learning from adversity."
+        },
+        "network_credibility": {
+          "score": 6,
+          "reason": "Association with IIT Bombay and McKinsey provides strong pedigree."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 4,
+          "reason": "Technical background in Electrical Engineering but no evidence of deep systems mastery."
+        },
+        "engineering_execution": {
+          "score": 4,
+          "reason": "No evidence of engineering execution or technical delivery."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Insufficient evidence of systems thinking or infrastructure design."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "No evidence of technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring engineers or building engineering culture."
+        },
+        "product_eng_bridge": {
+          "score": 4,
+          "reason": "Insufficient evidence of translating user pain into technical solutions."
+        }
+      },
+      "ceo_rank": 41,
+      "cto_rank": 52
+    },
+    {
+      "name": "Harsh Soni",
+      "college_id": null,
+      "college_norm": null,
+      "college_tier": null,
+      "nirf_rank": null,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Harsh Soni, software engineer, built an AI interview platform with LLM-driven interviewers, piloted with real users, showcasing rapid experimentation and end-to-end ownership. Focused on infrastructure, AI, and developer productivity, he is driven by technical leverage for large-scale impact and venture-scale ambitions. Style: high-velocity, deep-technical, ownership-driven.",
+      "ceo_total": 5.06,
+      "cto_total": 7.15,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Demonstrated strategic foresight by creating an AI interview platform with LLM-driven interviewers."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "Insufficient evidence of revenue generation or commercial instincts."
+        },
+        "execution_track": {
+          "score": 7,
+          "reason": "Successfully built and piloted an AI platform with real users."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "No evidence of public presence or narrative clarity."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "No evidence of team-building or managing experience."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Demonstrated rapid experimentation, but no evidence of handling failure."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of pedigree or reputation signal from blue-chip entities."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Exhibited deep technical expertise by building an AI-driven platform."
+        },
+        "engineering_execution": {
+          "score": 8,
+          "reason": "Showcased high-velocity and ownership-driven execution."
+        },
+        "systems_thinking": {
+          "score": 7,
+          "reason": "Focused on infrastructure and developer productivity for scalability."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Innovated with LLM-driven interviewers, indicating novel technical contributions."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "No evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Demonstrated ability to translate technical capabilities into a user-facing product."
+        }
+      },
+      "ceo_rank": 42,
+      "cto_rank": 10
+    },
+    {
+      "name": "Deepanshu Sharma",
+      "college_id": "IIT-RPR",
+      "college_norm": "IIT Ropar",
+      "college_tier": "T1",
+      "nirf_rank": 32,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Deepanshu Sharma, IIT Ropar grad, built AI recruitment startup Easecruit with 28,000+ users, ₹34 lakhs revenue, clients like Indian Army, Aditya Birla; secured ₹3.5 Crores seed funding; high-velocity, sales-driven.",
+      "ceo_total": 5.02,
+      "cto_total": 4.7,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Built a niche AI recruitment product with strategic market entry."
+        },
+        "business_acumen": {
+          "score": 6,
+          "reason": "Secured ₹3.5 Crores funding and generated ₹34 lakhs revenue."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Scaled product to 28,000 users with notable clients."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Average communication skills with room for improvement."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "Limited evidence of team-building or culture creation."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Demonstrated grit by founding and scaling a startup."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Limited pedigree and reputation signals beyond startup success."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "Technical founder with AI expertise but lacks deep systems mastery."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Built and scaled a functional AI product efficiently."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Insufficient evidence of advanced systems design skills."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Developed a novel AI recruitment solution."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Limited evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Successfully translated user needs into a viable product."
+        }
+      },
+      "ceo_rank": 43,
+      "cto_rank": 46
+    },
+    {
+      "name": "Shobhit Khurana",
+      "college_id": "BITS-PIL",
+      "college_norm": "BITS Pilani",
+      "college_tier": "T2",
+      "nirf_rank": 28,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 1,
+      "prior_exit_flag": 0,
+      "exp_signal": "Shobhit Khurana, BITS Pilani grad, built AI-native SaaS platform at 19, acquiring 10 NGO customers in 2 months; recognized by Google Startups Bootcamp 2023; experience with J.P. Morgan; runs startup consulting agency; \"user-obsessed\", \"problem-solver\", \"high-velocity\".",
+      "ceo_total": 4.94,
+      "cto_total": 4.95,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 6,
+          "reason": "Built an AI-native SaaS platform at 19, indicating forward-thinking."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Acquired 10 NGO customers quickly, but limited revenue data."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Successfully launched a product with initial traction."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "No strong evidence of public presence or narrative clarity."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "Insufficient evidence of team-building or management skills."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Demonstrated ability to pivot with startup consulting agency."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Recognized by Google Startups Bootcamp, but lacks blue-chip pedigree."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Built an AI-native platform, indicating solid technical skills."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Delivered a working product with initial users."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "No evidence of large-scale systems experience."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Created a novel product early in career, but no patents/papers."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Insufficient evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Demonstrated ability to translate user needs into a product."
+        }
+      },
+      "ceo_rank": 44,
+      "cto_rank": 44
+    },
+    {
+      "name": "Saksham Aggarwal",
+      "college_id": "INTL-US-UW",
+      "college_norm": "University of Washington",
+      "college_tier": "Intl",
+      "nirf_rank": 0,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": 4,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Saksham Aggarwal, UW Seattle CS/Cybersecurity, built large-scale fintech systems, designed backend infrastructure, explored AI/cybersecurity intersection, developed LLM-based pentesting tools, benchmarked visual LLM reasoning, high-velocity, deep-technical, independent researcher.",
+      "ceo_total": 4.71,
+      "cto_total": 6.9,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated foresight in AI/cybersecurity intersection but lacks broader market timing evidence."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No disclosed metrics or evidence of commercial instinct or revenue impact."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Built and led experimental pipelines but lacks hard numbers on impact."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of investor or media narrative skills."
+        },
+        "leadership_people": {
+          "score": 5,
+          "reason": "Led experimental projects but lacks evidence of broader team-building."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No specific evidence of overcoming adversity or pivoting."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "University of Washington is reputable but lacks blue-chip employer signal."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Deep technical expertise in AI and cybersecurity with LLM-based tools."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "High-velocity execution in building fintech systems."
+        },
+        "systems_thinking": {
+          "score": 6,
+          "reason": "Experience in backend infrastructure but lacks large-scale system evidence."
+        },
+        "innovation_rd": {
+          "score": 8,
+          "reason": "Developed novel LLM-based pentesting tools and visual reasoning benchmarks."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Led projects but lacks evidence of mentoring or org building."
+        },
+        "product_eng_bridge": {
+          "score": 6,
+          "reason": "Translates technical research into practical tools but lacks user-focused product sense."
+        }
+      },
+      "ceo_rank": 45,
+      "cto_rank": 15
+    },
+    {
+      "name": "Tarun A",
+      "college_id": "IIT-MAD",
+      "college_norm": "IIT Madras",
+      "college_tier": "T1",
+      "nirf_rank": 1,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Tarun A, IIT Madras automotive engineering student, developed race cars in Formula Student, interned at Ather Energy and ITC Limited on electric mobility and sustainable packaging. Led a team to build a blockchain solution by recruiting an IIT Bombay expert, demonstrating persistence and collaboration. Style: technology-driven, multidisciplinary, problem-solver.",
+      "ceo_total": 4.7,
+      "cto_total": 4.74,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated strategic thinking by recruiting expertise to overcome team stagnation."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "Limited evidence of commercial instincts or revenue-focused achievements."
+        },
+        "execution_track": {
+          "score": 4,
+          "reason": "No hard numbers or significant impact from projects disclosed."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "Insufficient evidence of narrative clarity or public presence."
+        },
+        "leadership_people": {
+          "score": 6,
+          "reason": "Led a team effectively by recruiting external expertise, showing collaboration skills."
+        },
+        "resilience_adaptability": {
+          "score": 6,
+          "reason": "Showed persistence and adaptability in overcoming project stagnation."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "Strong educational background but limited professional network evidence."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "Solid technical foundation from IIT Madras and relevant internships."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Demonstrated ability to build a blockchain solution, but no velocity metrics."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Insufficient evidence of systems design or scalability considerations."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Led a novel blockchain project, indicating potential for innovation."
+        },
+        "technical_leadership": {
+          "score": 5,
+          "reason": "Recruited and led a team, showing potential in technical leadership."
+        },
+        "product_eng_bridge": {
+          "score": 4,
+          "reason": "Limited evidence of translating user needs into technical solutions."
+        }
+      },
+      "ceo_rank": 46,
+      "cto_rank": 45
+    },
+    {
+      "name": "Omkar Chavan",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": null,
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Omkar Chavan, IIT Bombay graduate, improved Vendiman's vending machine sales by 26% through a data-driven planogram approach and increased fill levels from 30% to 58% across 200 machines, driving 19% sales growth. Known for operational efficiency, data-driven frameworks, and practical system implementation.",
+      "ceo_total": 4.54,
+      "cto_total": 4.55,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 4,
+          "reason": "Insufficient evidence of long-term strategic vision."
+        },
+        "business_acumen": {
+          "score": 5,
+          "reason": "Demonstrated ability to drive sales growth through data-driven strategies."
+        },
+        "execution_track": {
+          "score": 6,
+          "reason": "Improved vending machine sales and fill levels with measurable impact."
+        },
+        "communication_storytelling": {
+          "score": 4,
+          "reason": "No evidence of public presence or investor communication skills."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "Lacks evidence of team-building or inspirational leadership."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No specific examples of overcoming adversity or pivoting."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Limited information on pedigree or reputation beyond current roles."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "Demonstrates technical skills in data-driven frameworks."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Executed a successful planogram approach with tangible results."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Insufficient evidence of systems design or scalability expertise."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "No evidence of novel technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "Lacks evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Applied data analytics to improve product performance."
+        }
+      },
+      "ceo_rank": 47,
+      "cto_rank": 48
+    },
+    {
+      "name": "Rohan Prashanth",
+      "college_id": "INTL-CA-UW",
+      "college_norm": "University of Waterloo",
+      "college_tier": "Intl",
+      "nirf_rank": 0,
+      "dept_norm": "Mathematics & CS",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Rohan Prashanth, Pure Math @ UWaterloo '25, SWE intern at Faire, Traba, Fetchr. Sold $400 in digital generative art, 650 followers on zora.co. Interests: machine learning, frontend, design. Style: creative, entrepreneurial.",
+      "ceo_total": 4.45,
+      "cto_total": 4.7,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Demonstrated entrepreneurial spirit with digital art sales, but lacks long-term strategic evidence."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "Limited revenue generation experience with $400 in art sales."
+        },
+        "execution_track": {
+          "score": 4,
+          "reason": "Internship roles show potential but lack significant impact or scale."
+        },
+        "communication_storytelling": {
+          "score": 5,
+          "reason": "Solid communication skills as indicated by human scores, but no public presence evidence."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "No evidence of team-building or leadership roles."
+        },
+        "resilience_adaptability": {
+          "score": 5,
+          "reason": "Entrepreneurial activities suggest some adaptability, but limited adversity evidence."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Internship experience at lesser-known companies, no blue-chip pedigree."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 5,
+          "reason": "Strong technical foundation from UWaterloo and internships, but lacks deep systems evidence."
+        },
+        "engineering_execution": {
+          "score": 5,
+          "reason": "Internship experience suggests solid execution, but no major projects shipped."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "Insufficient evidence of systems design or scalability experience."
+        },
+        "innovation_rd": {
+          "score": 5,
+          "reason": "Interest in machine learning and digital art shows creativity, but no groundbreaking innovations."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring or leading engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Interest in design and frontend suggests some product sense, but lacks concrete examples."
+        }
+      },
+      "ceo_rank": 48,
+      "cto_rank": 47
+    },
+    {
+      "name": "Aditya Yash Raj",
+      "college_id": "IIT-KGP",
+      "college_norm": "IIT Kharagpur",
+      "college_tier": "T1",
+      "nirf_rank": 6,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Aditya Yash Raj, IIT Kharagpur grad, built Zyra, an AI DeFi assistant enabling blockchain transactions via natural language, earning Honorable Mention at Sei AI Hackathon among 250+ teams. Deep-technical, high-velocity, user-centric.",
+      "ceo_total": 4.12,
+      "cto_total": 5.75,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 5,
+          "reason": "Built Zyra, showing some strategic foresight in AI and DeFi."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No evidence of revenue or commercial instincts provided."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Successfully built and launched Zyra, but impact metrics are missing."
+        },
+        "communication_storytelling": {
+          "score": 3,
+          "reason": "Average communication skills with no strong public presence noted."
+        },
+        "leadership_people": {
+          "score": 3,
+          "reason": "No evidence of team-building or leadership beyond technical work."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "Insufficient evidence of handling failure or adversity."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "IIT Kharagpur provides some pedigree, but no blue-chip affiliations noted."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Demonstrated deep technical skills in AI and blockchain through Zyra."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "High-velocity execution evidenced by Zyra's development."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Some evidence of systems thinking in AI DeFi assistant design."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Innovative approach in creating an AI DeFi assistant, recognized at a hackathon."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring or building engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Demonstrated ability to translate user needs into technical solutions with Zyra."
+        }
+      },
+      "ceo_rank": 49,
+      "cto_rank": 35
+    },
+    {
+      "name": "jyoti agrawal",
+      "college_id": "IIT-KGP",
+      "college_norm": "IIT Kharagpur",
+      "college_tier": "T1",
+      "nirf_rank": 6,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Jyoti Agrawal, IIT Kharagpur B.Tech, ex-Cohesity Research Engineer, redesigned resource allocation for distributed backup systems, eliminating deadlocks and boosting reliability. Now a Quant Researcher at Quantbox, builds low-latency trading systems for NSE and BSE. Style: deep-technical, problem-solver.",
+      "ceo_total": 4.09,
+      "cto_total": 6.76,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 4,
+          "reason": "No evidence of strategic vision or market timing."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No evidence of revenue or commercial instincts."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Redesigned resource allocation at Cohesity, improving system reliability."
+        },
+        "communication_storytelling": {
+          "score": 3,
+          "reason": "Average communication skills noted, lacks clarity for investor/media narrative."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "No evidence of team-building or culture creation."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No evidence of grit under failure or smart pivoting."
+        },
+        "network_credibility": {
+          "score": 5,
+          "reason": "IIT Kharagpur pedigree and experience at Cohesity provide some credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 8,
+          "reason": "Demonstrated deep technical problem-solving in distributed systems."
+        },
+        "engineering_execution": {
+          "score": 7,
+          "reason": "Successfully improved system reliability and throughput at Cohesity."
+        },
+        "systems_thinking": {
+          "score": 8,
+          "reason": "Redesigned resource allocation logic, showing strong systems thinking."
+        },
+        "innovation_rd": {
+          "score": 6,
+          "reason": "Innovative redesign at Cohesity but no evidence of patents or papers."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring or engineering org building."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Some product sense evident in system reliability improvements."
+        }
+      },
+      "ceo_rank": 50,
+      "cto_rank": 19
+    },
+    {
+      "name": "Nimay Shah",
+      "college_id": "IIT-BOM",
+      "college_norm": "IIT Bombay",
+      "college_tier": "T1",
+      "nirf_rank": 3,
+      "dept_norm": "Electrical Engineering",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Nimay Shah, IIT Bombay Electrical Engineering student, developed a concrete-embedded strain sensor through 100+ iterations for real-time structural monitoring, showcasing deep-technical skills and analytical problem-solving.",
+      "ceo_total": 3.85,
+      "cto_total": 5.64,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 4,
+          "reason": "No evidence of strategic vision or market timing."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No evidence of business or commercial instincts."
+        },
+        "execution_track": {
+          "score": 4,
+          "reason": "No evidence of building or scaling products with impact."
+        },
+        "communication_storytelling": {
+          "score": 3,
+          "reason": "Human score indicates average communication skills."
+        },
+        "leadership_people": {
+          "score": 4,
+          "reason": "No evidence of team-building or leadership experience."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No evidence of resilience or adaptability in adversity."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "No evidence of network or reputation signals."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 7,
+          "reason": "Demonstrated deep technical skills in sensor development."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Successfully iterated over 100 times on a technical project."
+        },
+        "systems_thinking": {
+          "score": 4,
+          "reason": "No evidence of systems thinking or infrastructure design."
+        },
+        "innovation_rd": {
+          "score": 7,
+          "reason": "Developed a novel strain sensor through extensive R&D."
+        },
+        "technical_leadership": {
+          "score": 4,
+          "reason": "No evidence of mentoring or technical leadership."
+        },
+        "product_eng_bridge": {
+          "score": 4,
+          "reason": "No evidence of translating user needs into product decisions."
+        }
+      },
+      "ceo_rank": 51,
+      "cto_rank": 37
+    },
+    {
+      "name": "Dhruv Bhandari",
+      "college_id": "BITS-PIL",
+      "college_norm": "BITS Pilani",
+      "college_tier": "T2",
+      "nirf_rank": 28,
+      "dept_norm": "Computer Science",
+      "age": null,
+      "work_exp_years": null,
+      "founder_flag": 0,
+      "prior_exit_flag": 0,
+      "exp_signal": "Dhruv Bhandari, a Computer Science and Physics student at BITS Pilani, built a full-stack configuration management tool at IMC Trading, reducing deployment errors by 35% and serving over 100 users daily. Worked on low-latency systems in finance using C++, Python, and Java. Style: \"deep-technical\", \"high-velocity\".",
+      "ceo_total": 3.62,
+      "cto_total": 4.96,
+      "ceo_scores": {
+        "vision_strategy": {
+          "score": 4,
+          "reason": "Insufficient evidence of long-term strategic vision or market timing."
+        },
+        "business_acumen": {
+          "score": 4,
+          "reason": "No demonstrated experience in revenue generation or commercial instincts."
+        },
+        "execution_track": {
+          "score": 5,
+          "reason": "Built a tool reducing deployment errors by 35%, showing some execution capability."
+        },
+        "communication_storytelling": {
+          "score": 2,
+          "reason": "Low human score in communication suggests weak storytelling ability."
+        },
+        "leadership_people": {
+          "score": 2,
+          "reason": "No evidence of team-building or leadership experience."
+        },
+        "resilience_adaptability": {
+          "score": 4,
+          "reason": "No evidence of resilience or adaptability in the face of adversity."
+        },
+        "network_credibility": {
+          "score": 4,
+          "reason": "Internships at reputable firms but lacks significant network credibility."
+        }
+      },
+      "cto_scores": {
+        "technical_depth": {
+          "score": 6,
+          "reason": "Demonstrated technical depth in building low-latency systems and full-stack tools."
+        },
+        "engineering_execution": {
+          "score": 6,
+          "reason": "Successfully executed a project reducing deployment errors by 35%."
+        },
+        "systems_thinking": {
+          "score": 5,
+          "reason": "Experience with low-latency systems but limited evidence of broader systems thinking."
+        },
+        "innovation_rd": {
+          "score": 4,
+          "reason": "No evidence of novel technical inventions or research contributions."
+        },
+        "technical_leadership": {
+          "score": 2,
+          "reason": "No evidence of mentoring or leading engineering teams."
+        },
+        "product_eng_bridge": {
+          "score": 5,
+          "reason": "Some evidence of translating technical work into user impact with the dashboard tool."
+        }
+      },
+      "ceo_rank": 52,
+      "cto_rank": 43
+    }
+  ],
+  "top_ceo": [
+    {
+      "rank": 1,
+      "name": "Vihan Singh",
+      "score": 8.09,
+      "college": "ASHOKA"
+    },
+    {
+      "rank": 2,
+      "name": "Param Jain",
+      "score": 7.8,
+      "college": "PICT-PUN"
+    },
+    {
+      "rank": 3,
+      "name": "Aastha Gupta",
+      "score": 7.72,
+      "college": null
+    },
+    {
+      "rank": 4,
+      "name": "Kaushik Kumar",
+      "score": 7.45,
+      "college": "IIT-RKE"
+    },
+    {
+      "rank": 5,
+      "name": "Kushagra Yadav",
+      "score": 7.35,
+      "college": "BITS-PIL"
+    },
+    {
+      "rank": 6,
+      "name": "Siddansh Bohra",
+      "score": 7.33,
+      "college": "BITS-PIL"
+    },
+    {
+      "rank": 7,
+      "name": "Aman Pandit",
+      "score": 7.17,
+      "college": null
+    },
+    {
+      "rank": 8,
+      "name": "Mukul Sharma",
+      "score": 7.01,
+      "college": null
+    },
+    {
+      "rank": 9,
+      "name": "Himanshu Goyal",
+      "score": 6.84,
+      "college": "IIT-DEL"
+    },
+    {
+      "rank": 10,
+      "name": "Akshat Saxena",
+      "score": 6.25,
+      "college": "MIT-MNP"
+    },
+    {
+      "rank": 11,
+      "name": "Biswarup Sen",
+      "score": 6.18,
+      "college": null
+    },
+    {
+      "rank": 12,
+      "name": "Aakarshan Saxena",
+      "score": 6.17,
+      "college": "IIT-DEL"
+    },
+    {
+      "rank": 13,
+      "name": "Samruddhi Bothara",
+      "score": 6.14,
+      "college": "BITS-PIL"
+    },
+    {
+      "rank": 14,
+      "name": "Riya Kandekar",
+      "score": 6.13,
+      "college": null
+    },
+    {
+      "rank": 15,
+      "name": "Vinayak Agarwal",
+      "score": 6.13,
+      "college": "IIT-DEL"
+    }
+  ],
+  "top_cto": [
+    {
+      "rank": 1,
+      "name": "Kaushik Kumar",
+      "score": 8.27,
+      "college": "IIT-RKE"
+    },
+    {
+      "rank": 2,
+      "name": "Dhruv Chauhan",
+      "score": 7.82,
+      "college": "IIT-HYD"
+    },
+    {
+      "rank": 3,
+      "name": "Biswarup Sen",
+      "score": 7.72,
+      "college": null
+    },
+    {
+      "rank": 4,
+      "name": "Vihan Singh",
+      "score": 7.72,
+      "college": "ASHOKA"
+    },
+    {
+      "rank": 5,
+      "name": "Siddansh Bohra",
+      "score": 7.5,
+      "college": "BITS-PIL"
+    },
+    {
+      "rank": 6,
+      "name": "Saksham Agrawal",
+      "score": 7.45,
+      "college": null
+    },
+    {
+      "rank": 7,
+      "name": "Hardik Shrivastava",
+      "score": 7.23,
+      "college": "IIT-BOM"
+    },
+    {
+      "rank": 8,
+      "name": "Chaitanya Keshri",
+      "score": 7.2,
+      "college": "IIT-BOM"
+    },
+    {
+      "rank": 9,
+      "name": "Tejesh Vaish",
+      "score": 7.2,
+      "college": null
+    },
+    {
+      "rank": 10,
+      "name": "Harsh Soni",
+      "score": 7.15,
+      "college": null
+    },
+    {
+      "rank": 11,
+      "name": "Aman Kumar",
+      "score": 7.08,
+      "college": "IIIT-BLR"
+    },
+    {
+      "rank": 12,
+      "name": "Param Jain",
+      "score": 6.97,
+      "college": "PICT-PUN"
+    },
+    {
+      "rank": 13,
+      "name": "Harsh Solanki",
+      "score": 6.9,
+      "college": "BITS-PIL"
+    },
+    {
+      "rank": 14,
+      "name": "Naveen Venkat",
+      "score": 6.9,
+      "college": "NIT-KAR"
+    },
+    {
+      "rank": 15,
+      "name": "Saksham Aggarwal",
+      "score": 6.9,
+      "college": "INTL-US-UW"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+rank,name,acceptance_probability,judge_score,person_score,track_score,bs_risk,verdict
+1,Vihan Singh,0.9997,0.6,4.8,4.67,2.0,An elite quant executor now venturing into crowded AI infra—high upside but unproven at scale.
+2,Dhruv Chauhan,0.9821,0.5,5.0,4.67,2.0,"A stellar DeFi infrastructure builder whose new investing startup risks getting lost in a crowded, unvalidated market."
+3,Param Jain,0.971,0.45,5.0,4.0,2.0,"Proven live-product leader from EA, but his customer-insight OS lacks early validation in a saturated market."
+4,Kaushik Kumar,0.9693,0.65,4.4,5.0,1.0,"An exceptionally fast, deep technical founder with enterprise traction, though his penchant for new pivots may challenge long-term focus."
+5,Aastha Gupta,0.9635,0.45,4.4,4.33,2.0,Impressive early traction and AI-femtech insight are offset by potential commoditization in a crowded mental health companion market.
+6,Ever Bright Chakma,0.9462,0.35,4.5,3.67,3.0,Promising hands-on execution in sustainable materials but needs clearer business model and defensible tech differentiation.
+7,Biswarup Sen,0.9401,0.45,4.4,3.67,3.0,Strong technical pedigree but unclear path to differentiation and scale.
+8,Priyanka Sahni,0.9239,0.42,4.0,4.0,2.0,"Strong executor and generalist, but needs sharper focus and a differentiated health-tech thesis to impress."
+9,Vishal Agarwal,0.9071,0.38,4.6,3.33,4.0,Technically impressive founder who still needs to prove traction and carve out a unique position in a saturated market.
+10,Chaitanya Keshri,0.9026,0.35,4.25,4.0,2.0,"Technically brilliant but unproven in startup execution and facing a long, capital-intensive runway."
+11,Harsh Solanki,0.899,0.35,4.0,3.67,2.0,Impressive technical chops but unproven execution and market differentiation make this a high-risk play.
+12,Siddansh Bohra,0.8944,0.45,4.2,4.33,2.0,A top-tier operator with stellar metrics but unproven as a standalone founder without a clear startup vision.
+13,Saksham Agrawal,0.8731,0.4,4.2,4.67,2.0,Outstanding systems track record but unclear product-market fit and focus may limit startup traction.
+14,Gauresh Garg,0.8378,0.38,3.6,3.33,3.0,Strong GTM operator but lacks technical depth and faces high execution risk in a crowded deal-sourcing space.
+15,Naveen Venkat,0.8299,0.4,3.5,4.33,2.0,Technically exceptional founder with open-source traction but lacking clear commercial validation in a capital-intensive market.
+16,Dr. Abhinav Ram Aurange,0.8262,0.35,3.5,3.0,3.0,Strong healthcare credentials and early traction in AI-powered trials are offset by unclear tech execution and market differentiation.
+17,Aakarshan Saxena,0.7883,0.42,3.6,4.0,3.0,Strong operator with real traction but needs tighter focus and broader market proof to justify top-tier selection.
+18,Aman Pandit,0.7832,0.4,3.2,4.0,4.0,"Impressive early traction and hustle, but serial pivots and a crowded, undifferentiated VC-sourcing idea undermine confidence."
+19,Nimay Shah,0.7232,0.28,3.2,3.33,3.0,"Promising hardware expertise but lacks commercial traction and a clear, differentiated business model."
+20,Samruddhi Bothara,0.7231,0.35,4.0,4.0,3.0,"Strong SaaS and PropTech operator, but the shift to undifferentiated edtech raises focus and differentiation concerns."
+21,jyoti agrawal,0.2641,0.35,3.6,4.0,4.0,"Technically world-class founder, but her product vision is too generic and untested for a top-tier accelerator."
+22,Saarthak Laturiya,0.2316,0.25,3.4,2.67,3.0,"Great at leading messy, high-stakes projects but lacks concrete product execution and a differentiated technology vision."
+23,Shobhit Khurana,0.2239,0.35,3.0,3.33,3.0,Promising AI builder with early wins but needs sharper focus and proof of scalable traction.
+24,Riya Kandekar,0.1844,0.35,3.2,3.0,4.0,"Exceptional deal-maker with unproven product execution, making her a risky technical founder fit."
+25,Rohan Prashanth,0.1585,0.35,3.8,3.33,3.0,Technically adept with early traction in generative art but lacks a clear scalable strategy and defensible differentiation.
+26,Harsh Chauhan,0.1568,0.35,2.0,4.33,2.0,Impressive quantitative and technical chops are tempered by unclear market traction and split domain focus.
+27,Yashraj Shukla,0.1343,0.35,2.8,4.0,2.0,"Technically adept and rapid mover, yet unproven traction coupled with a crowded market raises risk."
+28,Omkar Chavan,0.1208,0.35,1.0,4.0,2.0,Strong operator with proven impact but lacks the startup founding track record we seek.
+29,Tejesh Vaish,0.1119,0.35,2.0,4.33,2.0,Extremely capable engineer but needs sharper focus and stronger market traction to stand out.
+30,Surya Maddula,0.1118,0.35,2.0,4.33,4.0,"Early technical achievements stand out, but murky traction and potential overextension raise real concerns."
+31,Nimesh Cheedella,0.1078,0.33,2.0,4.0,3.0,"Strong builder with deep technical chops but unproven in scaling a highly regulated, complex market."
+32,Ashish Shroti,0.1039,0.35,2.0,4.33,3.0,Exceptional technical pedigree but unproven product execution in a saturated edtech market.
+33,Vinayak Agarwal,0.1035,0.35,2.0,4.33,3.0,Impressive bootstrapped execution but lacks focus and a clear path to scale in a heavy-bar regulatory domain.
+34,Akshat Saxena,0.1021,0.35,2.0,3.67,3.0,Promising operator with real traction but unproven unit economics and potential scalability questions make him a marginal fit.
+35,Khushi Agarwal,0.0944,0.25,1.0,3.67,3.0,Strong construction execution but unproven as a startup founder with a commoditized idea.
+36,Mukul Sharma,0.0925,0.4,1.0,3.67,3.0,Proven operator with deep technical chops but risks spreading too thin and may struggle with focused execution.
+37,Jay Marvaniya,0.0843,0.28,2.0,3.67,3.0,Strong technical and commercial chops but uncertain fit for a top-tier accelerator’s growth trajectory.
+38,Aman Kumar,0.0827,0.35,2.0,3.67,3.0,Strong technical chops but overextended across too many unproven ideas to justify a top-tier spot.
+39,Chitranshu Wagh,0.0797,0.35,2.0,3.33,3.0,Promising cross-functional executor whose generative-AI marketing pipeline impresses but lacks clear business traction or uniqueness for top-tier selection.
+40,Sparsh Badjate,0.0783,0.33,2.0,3.67,2.0,Outstanding geospatial builder but undifferentiated edtech play and weak early traction limit upside.
+41,Pranjal Dixit,0.0725,0.35,2.0,3.33,2.0,Strong operator track record but lacks the technical depth and unique insight to stand out at this level.
+42,Atharva Arya,0.0681,0.25,2.0,3.67,2.0,Strong technical pedigree but insufficient traction and a crowded market make this a risky pick.
+43,Harsh Soni,0.0676,0.28,2.0,3.67,3.0,Talented engineer but insufficient traction and domain fit make this a risky bet.
+44,Saksham Aggarwal,0.0669,0.26,2.0,3.67,3.0,Strong technical chops but unproven in attaining product-market traction and maintaining focus.
+45,Himanshu Goyal,0.0625,0.25,1.0,4.0,2.0,"Strong operator in insurance AI, but his undifferentiated investing concept and domain-hopping raise doubts."
+46,Kushagra Yadav,0.0604,0.25,2.0,3.67,4.0,Solid growth operator but lacks the deep technical and domain foundation needed for a metabolic intelligence venture.
+47,Aditya Yash Raj,0.0508,0.25,2.25,4.0,4.0,Impressive hackathon build but insufficient traction and a crowded SME automation market make this a risky pick.
+48,Hardik Shrivastava,0.0455,0.35,1.0,4.0,2.0,Technically impressive with rapid EV traction but high risk from shifting focus and questionable coachability makes the fit shaky.
+49,Deepanshu Sharma,0.0286,0.25,2.0,3.67,5.0,Good traction but shallow moat and questionable depth make this a pass.
+50,Anirudh Singh,0.0142,0.25,1.0,3.33,4.0,Strong execution background but lacks clear traction and faces significant market and technical uncertainties.
+51,Dhruv Bhandari,0.0054,0.25,1.6,3.67,4.0,Strong engineer but lacks startup vision and founder presence
+52,Tarun A,0.0012,0.25,1.0,2.67,4.0,Technically versatile but lacks focused traction or a standout differentiated idea.

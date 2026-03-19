@@ -1,0 +1,1666 @@
+[
+  {
+    "candidate_id": "candidate_1",
+    "name": "Aakarshan Saxena",
+    "acceptance_probability": 0.7883,
+    "has_human": true,
+    "strengths": [
+      "Generated \u20b940L+ revenue serving 1,000+ guests at MahaKumbh with zero playbook, proving raw execution chops",
+      "Built two AI platforms (clothing design, legal research) and multiple robotics demos between ages 17\u201323, showing rapid iteration",
+      "Identified front-desk pain in real time at the world\u2019s largest gathering, pivoted to GydeXP with deep domain insight"
+    ],
+    "concerns": [
+      "Hospitality MVP was event-specific; unclear repeats or broader validation outside Mela context",
+      "Describes expertise across too many verticals (legal AI, clothing AI, robotics, travel), raising focus concerns",
+      "Travel tech incumbents and WhatsApp\u2013based alternatives exist; value prop and defensibility need sharpening"
+    ],
+    "verdict": "Strong operator with real traction but needs tighter focus and broader market proof to justify top-tier selection.",
+    "judge_score": 0.42,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.6,
+      "track": 4.0,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_2",
+    "name": "Aastha Gupta",
+    "acceptance_probability": 0.9635,
+    "has_human": true,
+    "strengths": [
+      "Grew NRI therapy matchmaking to INR 200k MRR demonstrating real revenue traction",
+      "Onboarded 2,500 beta users in 1.5 weeks purely via creative offline outreach",
+      "Building AI companions for mental health and maternity with domain-specific ML models"
+    ],
+    "concerns": [
+      "Unproven path from 3,000 active users to sustainable monetization",
+      "Market for AI mental health companions is already crowded with well-funded incumbents",
+      "Lacks clarity on proprietary tech or data moat to fend off copycats"
+    ],
+    "verdict": "Impressive early traction and AI-femtech insight are offset by potential commoditization in a crowded mental health companion market.",
+    "judge_score": 0.45,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.4,
+      "track": 4.33,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 1.0
+    }
+  },
+  {
+    "candidate_id": "candidate_3",
+    "name": "Aditya Yash Raj",
+    "acceptance_probability": 0.0508,
+    "has_human": true,
+    "strengths": [
+      "Built Zyra end-to-end in a weekend hackathon and earned global honors",
+      "Engineered natural-language-to-on-chain conversion logic for real DeFi actions",
+      "Combined AI, NLP, blockchain and product design rapidly into a working interface"
+    ],
+    "concerns": [
+      "Only a hackathon prototype with no actual user or revenue metrics",
+      "Leans heavily on buzzword stack (AI, blockchain, DeFi) without clear differentiation",
+      "SME automation is crowded; no defensible moat or clear go-to-market plan"
+    ],
+    "verdict": "Impressive hackathon build but insufficient traction and a crowded SME automation market make this a risky pick.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.25,
+      "track": 4.0,
+      "idea": 3.0,
+      "bs_risk": 4.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_4",
+    "name": "Akshat Saxena",
+    "acceptance_probability": 0.1021,
+    "has_human": true,
+    "strengths": [
+      "Scaled Froker to 100K downloads and \u20b91Cr GMV demonstrating ability to ship and grow products",
+      "Bootstrapped KineticAge to 200+ customers and \u20b910L monthly revenue within 9 months",
+      "Learns from past by prioritizing unit\u2010economic sustainability over vanity metrics"
+    ],
+    "concerns": [
+      "Froker shut down due to unsustainable unit economics despite strong top\u2010line growth",
+      "KineticAge\u2019s early traction is modest and demands intensive, hard\u2010to\u2010scale home care operations",
+      "Senior home healthcare is crowded with deep\u2010pocketed incumbents and regulatory hurdles"
+    ],
+    "verdict": "Promising operator with real traction but unproven unit economics and potential scalability questions make him a marginal fit.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_5",
+    "name": "Aman Kumar",
+    "acceptance_probability": 0.0827,
+    "has_human": true,
+    "strengths": [
+      "Runs a \u20b970-80K/month print-on-demand business demonstrating real revenue traction",
+      "Built a novel 3D visual grounding model using contrastive learning and transformer fusion",
+      "Scaled in-memory multi-tenant BI systems at ThoughtSpot focusing on optimizations and latency"
+    ],
+    "concerns": [
+      "AI-native dating app is only half built with no user testing or traction",
+      "Juggling BI, print-on-demand, trading floor, edtech, and dating projects suggests diluted focus",
+      "Idea space is crowded with agentic solutions and lacks clear defensibility"
+    ],
+    "verdict": "Strong technical chops but overextended across too many unproven ideas to justify a top-tier spot.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_6",
+    "name": "Aman Pandit",
+    "acceptance_probability": 0.7832,
+    "has_human": true,
+    "strengths": [
+      "Negotiating a 5-figure acquisition for his AI startup shows real traction",
+      "Generated $50K in enterprise contracts in under 4 weeks as first GTM hire",
+      "Built a 50K-member esports community and managed $500K in prize pools"
+    ],
+    "concerns": [
+      "Has launched and shut down numerous ventures, signaling potential lack of long-term focus",
+      "Emphasizes GTM wins over clear evidence of deep technical contributions",
+      "Deal sourcing for VCs is a crowded space with few defensible moats"
+    ],
+    "verdict": "Impressive early traction and hustle, but serial pivots and a crowded, undifferentiated VC-sourcing idea undermine confidence.",
+    "judge_score": 0.4,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.2,
+      "track": 4.0,
+      "idea": 4.0,
+      "bs_risk": 4.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_7",
+    "name": "Anirudh Singh",
+    "acceptance_probability": 0.0142,
+    "has_human": true,
+    "strengths": [
+      "Built ASR Aviation platform end-to-end, designing architecture and business model",
+      "Led cross-functional team to launch private jet, helicopter charter and air ambulance services",
+      "Applied deep learning for speech recognition and logistics to simplify high-stakes aviation bookings"
+    ],
+    "concerns": [
+      "No disclosed customer counts, revenue or growth metrics for ASR Aviation",
+      "Heavy reliance on AI/ML buzzwords with no published models or benchmarks",
+      "Aircraft damage detection is crowded, capital-intensive and burdened by certification processes"
+    ],
+    "verdict": "Strong execution background but lacks clear traction and faces significant market and technical uncertainties.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 3.33,
+      "idea": 3.0,
+      "bs_risk": 4.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_8",
+    "name": "Ashish Shroti",
+    "acceptance_probability": 0.1039,
+    "has_human": true,
+    "strengths": [
+      "Raised \u20b917 Lakhs and led IIT-Madras Team Abhyuday to Asia\u2019s No.1 and #11 globally, proving follow-through on complex projects",
+      "At Dexian, shipped agentic AI features rapidly for financial clients, demonstrating end-to-end delivery",
+      "M.Tech research on PINNs and cybersecurity shows deep, non-API-wrapper technical chops"
+    ],
+    "concerns": [
+      "No live users or measurable traction on the hyper-personalized edtech product yet",
+      "Edtech personalization is crowded with dominant incumbents and unclear moats",
+      "Split focus between AI/robotics research and an edtech pivot raises doubts about long-term commitment"
+    ],
+    "verdict": "Exceptional technical pedigree but unproven product execution in a saturated edtech market.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 4.33,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_9",
+    "name": "Atharva Arya",
+    "acceptance_probability": 0.0681,
+    "has_human": true,
+    "strengths": [
+      "Maintained and mentored on TARDIS since 2021, merging 200+ PRs and managing critical infrastructure",
+      "Sole\u2010builder of Soroban Labs AI platform for educational simulations, demonstrating end\u2010to\u2010end product realization",
+      "Self\u2010taught advanced ML techniques to translate astrophysics and education domain expertise into working software"
+    ],
+    "concerns": [
+      "No clear user traction or revenue disclosed for Soroban Labs after launch",
+      "EdTech AI simulation space is crowded with well-funded incumbents and few defensible barriers to entry",
+      "Single founder with simultaneous open\u2010source commitments may spread focus too thin"
+    ],
+    "verdict": "Strong technical pedigree but insufficient traction and a crowded market make this a risky pick.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_10",
+    "name": "Biswarup Sen",
+    "acceptance_probability": 0.9401,
+    "has_human": true,
+    "strengths": [
+      "Built Algabay AI to 80% accuracy and earned top-5 in Startup India grant",
+      "Cut AI API costs by $120k/year at Dukaan through custom orchestrator improvements",
+      "Self-taught from cyber cafe to multiple founding-engineer roles and now leading Mily"
+    ],
+    "concerns": [
+      "Algabay AI reached no clear user or revenue scale beyond grant funding",
+      "Mily\u2019s AI assistant idea is generic in an overcrowded market",
+      "Stock-prediction claims may be overfitted without real market traction"
+    ],
+    "verdict": "Strong technical pedigree but unclear path to differentiation and scale.",
+    "judge_score": 0.45,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.4,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 1.0
+    }
+  },
+  {
+    "candidate_id": "candidate_11",
+    "name": "Chaitanya Keshri",
+    "acceptance_probability": 0.9026,
+    "has_human": true,
+    "strengths": [
+      "Built and deployed a 6-DOF re-entry simulator used for DGCA/IN-SPACe regulatory approvals",
+      "Led IIT Bombay\u2019s neural-network-augmented aerodynamic solver for LAT Aerospace at a competitive tech meet",
+      "Combined ML with autonomous drone navigation during research at Kyoto University and internship at Gulfstream"
+    ],
+    "concerns": [
+      "No clear customer or revenue beyond internal/regulatory use",
+      "Aerospace autonomy demands deep capital, regulatory and manufacturing cycles",
+      "Scope spans ML, robotics and aerospace without a defined MVP or go-to-market path"
+    ],
+    "verdict": "Technically brilliant but unproven in startup execution and facing a long, capital-intensive runway.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.25,
+      "track": 4.0,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_12",
+    "name": "Chitranshu Wagh",
+    "acceptance_probability": 0.0797,
+    "has_human": true,
+    "strengths": [
+      "Built an N8N-driven agent at Stimuler that loops ad performance through Gemini and Veo/Sora/HeyGen to auto-generate and refresh ad creatives end-to-end",
+      "Held product, marketing, and business roles at YC-backed Kluso and during Swiggy\u2019s IPO ramp, showing cross-functional execution in high-stakes environments",
+      "Elected Secretary and head of IIT Madras E-Cell, demonstrating leadership in building and coordinating a large entrepreneurship ecosystem"
+    ],
+    "concerns": [
+      "No clear metrics on ROI or revenue uplift from the automated marketing engine beyond reduced production time",
+      "Relies heavily on third-party AI services, raising questions about long-term costs, lock-in, and real technical ownership",
+      "As a final-year student juggling leadership roles, sports, and music, may struggle to commit the focus needed for an intensive accelerator"
+    ],
+    "verdict": "Promising cross-functional executor whose generative-AI marketing pipeline impresses but lacks clear business traction or uniqueness for top-tier selection.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.33,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_13",
+    "name": "Deepanshu Sharma",
+    "acceptance_probability": 0.0286,
+    "has_human": true,
+    "strengths": [
+      "Scaled AI-driven recruitment product to \u20b934L revenue with marquee clients like Indian Army and Aditya Birla",
+      "Onboarded 28,000+ users demonstrating clear market demand for automated hiring",
+      "Executed international AI projects on SP-500 sentiment analysis and NASA satellite data, showing strong ML skills"
+    ],
+    "concerns": [
+      "\u20b934L revenue in a crowded SAAS segment may not prove scalable unit economics",
+      "Recruitment AI is saturated with strong incumbents and weak defensibility",
+      "Claims of deep technical work feel surface-level given shallow in-person depth"
+    ],
+    "verdict": "Good traction but shallow moat and questionable depth make this a pass.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 5.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_14",
+    "name": "Dhruv Bhandari",
+    "acceptance_probability": 0.0054,
+    "has_human": true,
+    "strengths": [
+      "Built a config-management dashboard at IMC that cut deployment errors by 35% and serves 100+ daily users across global offices",
+      "Implemented Pydantic-driven validation in a live trading pipeline to prevent unsafe deployments",
+      "Demonstrates solid low-latency C++/Python infra chops with real production impact"
+    ],
+    "concerns": [
+      "Project is purely internal with no customer acquisition or monetization track record",
+      "Only experience is as an intern, no evidence of founding or scaling a public product",
+      "Academic commitments and sports leadership suggest limited runway for a full-time startup"
+    ],
+    "verdict": "Strong engineer but lacks startup vision and founder presence",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.6,
+      "track": 3.67,
+      "idea": 2.0,
+      "bs_risk": 4.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_15",
+    "name": "Dhruv Chauhan",
+    "acceptance_probability": 0.9821,
+    "has_human": true,
+    "strengths": [
+      "Built and maintains Messari\u2019s DeFi analytics framework indexing 200+ protocols with production usage by top platforms",
+      "Designed scalable abstractions for heterogeneous blockchain data ensuring high accuracy and performance",
+      "Demonstrated leadership by coordinating cross-functional contributors and evolving the system over several years"
+    ],
+    "concerns": [
+      "Equera has no public traction or user metrics to validate product\u2013market fit",
+      "Simplifying global investing is a crowded space with entrenched incumbents and regulatory hurdles",
+      "Framework success in DeFi analytics may not translate to consumer-facing investing product"
+    ],
+    "verdict": "A stellar DeFi infrastructure builder whose new investing startup risks getting lost in a crowded, unvalidated market.",
+    "judge_score": 0.5,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 5.0,
+      "track": 4.67,
+      "idea": 5.0,
+      "bs_risk": 2.0,
+      "coach_risk": 1.0
+    }
+  },
+  {
+    "candidate_id": "candidate_16",
+    "name": "Dr. Abhinav Ram Aurange",
+    "acceptance_probability": 0.8262,
+    "has_human": true,
+    "strengths": [
+      "Built and pivoted a live diabetes health-tech platform into an AI-driven clinical-grade voice agent integrated with EHR",
+      "Earned a COO role in biotech drug-repurposing trials at 24, owning partnerships, fundraising, protocol dev, and multi-stakeholder execution",
+      "Demonstrated domain expertise from front-line ER care to pharmacovigilance with non-obvious integration of voice AI in regulated workflows"
+    ],
+    "concerns": [
+      "Traction metrics (users, revenue, trial outcomes) aren\u2019t disclosed, making scale proof thin",
+      "Pitch leans on buzz-heavy terms (clinical-grade AI, ops agents) without clear IP or technical moats",
+      "Balancing an MBBS career and leading complex trials raises questions around full-time founder bandwidth"
+    ],
+    "verdict": "Strong healthcare credentials and early traction in AI-powered trials are offset by unclear tech execution and market differentiation.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.5,
+      "track": 3.0,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_17",
+    "name": "Ever Bright Chakma",
+    "acceptance_probability": 0.9462,
+    "has_human": true,
+    "strengths": [
+      "Built a novel technical textile from pineapple waste in a zero\u2010capital, cross\u2010continental collaboration",
+      "Organized and empowered a cooperative of 65 indigenous farmers, eliminating exploitative middlemen",
+      "Demonstrated domain expertise in material science and circular economy with hands-on lifecycle assessment"
+    ],
+    "concerns": [
+      "No clear commercial traction or revenue model beyond pilot fabrication",
+      "Unclear how immutable provenance layer differs from existing blockchain traceability tools",
+      "Team confidence only at 50%, raising questions about focus and resources"
+    ],
+    "verdict": "Promising hands-on execution in sustainable materials but needs clearer business model and defensible tech differentiation.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.5,
+      "track": 3.67,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_18",
+    "name": "Gauresh Garg",
+    "acceptance_probability": 0.8378,
+    "has_human": true,
+    "strengths": [
+      "Built and monetized a content platform with 150+ creators onboarded on day one",
+      "Drove $1.6M direct and $6M attributable revenue for 24 brands through rapid GTM ops",
+      "Assembled a 3-person inbound GTM team in 4 days and delivered 46% revenue growth in 3 months"
+    ],
+    "concerns": [
+      "No history of building scalable tech products\u2014track record is service-based consulting",
+      "Pitch leans on GTM jargon without proprietary data or defensible technology",
+      "History of jumping between consulting and startups raises focus and commitment concerns"
+    ],
+    "verdict": "Strong GTM operator but lacks technical depth and faces high execution risk in a crowded deal-sourcing space.",
+    "judge_score": 0.38,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.6,
+      "track": 3.33,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_19",
+    "name": "Hardik Shrivastava",
+    "acceptance_probability": 0.0455,
+    "has_human": true,
+    "strengths": [
+      "Led full battery development from concept to certification in 8 months as youngest engineer",
+      "Negotiated a mid-project cell swap to preserve launch timing while planning margin recovery",
+      "Closed 20 EV charging sites with partners, cutting deployment time by 20%"
+    ],
+    "concerns": [
+      "Frequently shifting focus\u2014left a stable role to start InfraConnect then is now 'exploring ideas'",
+      "Solution faces competitive and regulatory complexity in land leasing with low defensibility",
+      "No evidence of scaling a standalone product or team beyond partnerships"
+    ],
+    "verdict": "Technically impressive with rapid EV traction but high risk from shifting focus and questionable coachability makes the fit shaky.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 4.0,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 5.0
+    }
+  },
+  {
+    "candidate_id": "candidate_20",
+    "name": "Harsh Chauhan",
+    "acceptance_probability": 0.1568,
+    "has_human": true,
+    "strengths": [
+      "Built a data pipeline processing ~2 billion market records and backtested signals to Sharpe ratios of 1.52 and 1.81",
+      "Launched an end-to-end cross-border sourcing platform from customer discovery to investor discussions with Nexus, Accel, and Lightspeed",
+      "Delivered a 30% revenue lift at a prior startup through staffing strategies and client negotiations"
+    ],
+    "concerns": [
+      "Cross-border sourcing space is crowded and traction metrics for his platform aren\u2019t disclosed",
+      "Switching between quant finance and e-commerce may dilute focus and long-term commitment",
+      "Building pipelines and models is impressive but doesn\u2019t guarantee operational success at scale"
+    ],
+    "verdict": "Impressive quantitative and technical chops are tempered by unclear market traction and split domain focus.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 4.33,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_21",
+    "name": "Harsh Solanki",
+    "acceptance_probability": 0.899,
+    "has_human": true,
+    "strengths": [
+      "Solo-led design of India\u2019s first full-scale private ramjet engine secured NIDHI PRAYAS grant",
+      "Direct collaboration with DRDO and DRDL scientists shows credible technical validation",
+      "Combines cross-functional business acumen from Unilever with deep aerospace expertise"
+    ],
+    "concerns": [
+      "No working prototype or performance data despite grand claims",
+      "Damage detection for aircraft is a crowded space with unclear defensibility",
+      "Solo founder risk: heavy technical load and unclear go-to-market capability"
+    ],
+    "verdict": "Impressive technical chops but unproven execution and market differentiation make this a high-risk play.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_22",
+    "name": "Harsh Soni",
+    "acceptance_probability": 0.0676,
+    "has_human": true,
+    "strengths": [
+      "Built an end-to-end AI interview platform with custom flow engine and infrastructure",
+      "Ran live pilots and iterated rapidly on AI models based on user feedback",
+      "Owned product from prototype to real users without relying on existing frameworks"
+    ],
+    "concerns": [
+      "No user count or revenue metrics given to validate impact",
+      "Pivoting into aircraft damage detection without domain expertise",
+      "Has floated multiple ideas, raising risk of distraction"
+    ],
+    "verdict": "Talented engineer but insufficient traction and domain fit make this a risky bet.",
+    "judge_score": 0.28,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_23",
+    "name": "Himanshu Goyal",
+    "acceptance_probability": 0.0625,
+    "has_human": true,
+    "strengths": [
+      "Scaled IrisAgent revenue 4\u00d7 to $1.5M in under 18 months by integrating AI customer-support agents",
+      "Delivered an AI claims intimation demo in 24h that cut motor claims TAT from 2 weeks to 1 day and won a $100k POC",
+      "Built and shipped 4 products end-to-end from scratch, showing consistent delivery across roles"
+    ],
+    "concerns": [
+      "No traction or users for his new global investing idea despite past success in insurance",
+      "Pivoting from AI insurance to fintech suggests shallow domain focus and possible misalignment",
+      "Self-described \u2018high agency\u2019 style with little external feedback risks resistance to coaching"
+    ],
+    "verdict": "Strong operator in insurance AI, but his undifferentiated investing concept and domain-hopping raise doubts.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 4.0,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_24",
+    "name": "Jay Marvaniya",
+    "acceptance_probability": 0.0843,
+    "has_human": true,
+    "strengths": [
+      "Delivered \u20b95L in revenue from zero-resources web services at 19 without prior playbook",
+      "Drove 70%+ order growth in 3 months by building and deploying an autonomous budget\u2010allocation tool",
+      "Won top honours and international $10K research grant from 2,600 applicants, showing rare drive and recognition"
+    ],
+    "concerns": [
+      "Bootstrapped venture revenue is modest scale and unproven repeatability beyond one category",
+      "Promotional/ads optimizer is mainly spreadsheet logic wrapped in code, limited defensibility",
+      "Ambitious claims across domains hint at possible overextension and shifting priorities"
+    ],
+    "verdict": "Strong technical and commercial chops but uncertain fit for a top-tier accelerator\u2019s growth trajectory.",
+    "judge_score": 0.28,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_25",
+    "name": "jyoti agrawal",
+    "acceptance_probability": 0.2641,
+    "has_human": true,
+    "strengths": [
+      "Redesigned Cohesity\u2019s distributed task scheduler to resolve deadlocks and boost production throughput.",
+      "Built and deployed low-latency C++ trading systems for high-frequency index options.",
+      "Graduated IIT Kharagpur with top GPA and transitioned smoothly between systems engineering and quantitative research."
+    ],
+    "concerns": [
+      "No track record of launching customer-facing products or driving user adoption.",
+      "\u2018AI systems to predict the future\u2019 is vague, crowded and lacks clear differentiation.",
+      "Past roles have been solid engineering gigs but show no lean startup or MVP delivery pattern."
+    ],
+    "verdict": "Technically world-class founder, but her product vision is too generic and untested for a top-tier accelerator.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.6,
+      "track": 4.0,
+      "idea": 2.0,
+      "bs_risk": 4.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_26",
+    "name": "Kaushik Kumar",
+    "acceptance_probability": 0.9693,
+    "has_human": true,
+    "strengths": [
+      "Built and exited Blockflow by 24, powering Circle\u2019s USDC data and acquired in-market",
+      "Pivoted from a college lending protocol to unblock a fundamental blockchain infrastructure gap",
+      "Engineered a sub-200ms multi-chain indexing system serving 12 chains at enterprise scale"
+    ],
+    "concerns": [
+      "Has repeatedly shifted focus (lending\u2192blockchain infra\u2192AI), risking dispersion of effort",
+      "Juggling multiple roles (exits, founding engineer stints, side projects) could dilute dedication",
+      "Limited evidence of leading large teams post-acquisition scale"
+    ],
+    "verdict": "An exceptionally fast, deep technical founder with enterprise traction, though his penchant for new pivots may challenge long-term focus.",
+    "judge_score": 0.65,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.4,
+      "track": 5.0,
+      "idea": 5.0,
+      "bs_risk": 1.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_27",
+    "name": "Khushi Agarwal",
+    "acceptance_probability": 0.0944,
+    "has_human": true,
+    "strengths": [
+      "Built a computational sun/rain/wind analysis plugin adopted on 30+ projects",
+      "Simultaneously held two full-time roles across India and the UK, accelerating learning",
+      "Now manages a $100M portfolio and 2,000+ team members, showing high operational capacity"
+    ],
+    "concerns": [
+      "Safety layer for property documents is a crowded, incremental space with entrenched incumbents",
+      "No clear consumer or revenue traction beyond in-house plugin use",
+      "Background in large teams may not translate to scrappy startup execution"
+    ],
+    "verdict": "Strong construction execution but unproven as a startup founder with a commoditized idea.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_28",
+    "name": "Kushagra Yadav",
+    "acceptance_probability": 0.0604,
+    "has_human": true,
+    "strengths": [
+      "Scaled Meesho\u2019s Creator Ads channel from pilot to \u20b99Cr/month budget in under quarters demonstrating rapid build\u2013ship\u2013learn cycles",
+      "Founded a US e-commerce venture and grew a coaching agency to \u20b91Cr+ revenue funded entirely via self-taught poker earnings",
+      "Led a 12-member cross-functional team to automate end-to-end pipeline across Tech, Legal, and Analytics unlocking a new user acquisition lever"
+    ],
+    "concerns": [
+      "No prior deep-tech or healthcare product shipped; unproven in bringing scientific innovation to market",
+      "Metabolic intelligence platform is a crowded space absent clear differentiation or domain credentials",
+      "Track record spans diverse sectors with frequent pivots, suggesting potential distraction and shifting priorities"
+    ],
+    "verdict": "Solid growth operator but lacks the deep technical and domain foundation needed for a metabolic intelligence venture.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 4.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_29",
+    "name": "Mukul Sharma",
+    "acceptance_probability": 0.0925,
+    "has_human": true,
+    "strengths": [
+      "Scaled a self-built OTA and B2B travel platform to \u20b91Cr+ revenue and 20-person team through direct partnership negotiations",
+      "Developed Xperium, an event-driven CRM merging in-app analytics with automated retention workflows tied to real product signals",
+      "Hands-on expertise from hand-coding end-to-end travel platforms to designing an open AI-powered travel API infrastructure"
+    ],
+    "concerns": [
+      "Shifting focus from travel APIs to VC deal sourcing raises concerns about domain commitment",
+      "Open travel API space is crowded with entrenched incumbents like Amadeus and Sabre",
+      "Solo-founder background and deep technical involvement may impede delegation and scaling management processes"
+    ],
+    "verdict": "Proven operator with deep technical chops but risks spreading too thin and may struggle with focused execution.",
+    "judge_score": 0.4,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 5.0
+    }
+  },
+  {
+    "candidate_id": "candidate_30",
+    "name": "Naveen Venkat",
+    "acceptance_probability": 0.8299,
+    "has_human": true,
+    "strengths": [
+      "Built RTLViz MCP open-source tool with 10K+ downloads for RTL engineers",
+      "Developed PD Code AI-driven physical design automation outperforming AlphaChip and AutoDMP on PPA benchmarks",
+      "Combines deep semiconductor domain expertise with advanced ML/LLM system design"
+    ],
+    "concerns": [
+      "No paying customers or revenue proof beyond open-source usage",
+      "Semiconductor EDA is capital-intensive with multi-year sales cycles",
+      "Lacks evidence of go-to-market or team scaling experience"
+    ],
+    "verdict": "Technically exceptional founder with open-source traction but lacking clear commercial validation in a capital-intensive market.",
+    "judge_score": 0.4,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.5,
+      "track": 4.33,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_31",
+    "name": "Nimay Shah",
+    "acceptance_probability": 0.7232,
+    "has_human": true,
+    "strengths": [
+      "Built and validated a concrete-embedded strain sensor that reliably measures structural stress in real materials",
+      "Executed over 100 design iterations to optimize sensor durability and data accuracy under harsh conditions",
+      "Leveraged interdisciplinary expertise in electronics, control systems, and data platforms to tackle infrastructure monitoring"
+    ],
+    "concerns": [
+      "No evidence of market adoption or commercial pilots with construction partners",
+      "Claims broad domain expertise (AI, fintech, crypto) without detailed proof in each area",
+      "Academic and leadership commitments may split focus from pushing a startup to scale"
+    ],
+    "verdict": "Promising hardware expertise but lacks commercial traction and a clear, differentiated business model.",
+    "judge_score": 0.28,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.2,
+      "track": 3.33,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_32",
+    "name": "Nimesh Cheedella",
+    "acceptance_probability": 0.1078,
+    "has_human": true,
+    "strengths": [
+      "Built and shipped a $375K pilot for on-chain energy credits with government partners",
+      "Engineered production-scale GenAI systems at Google and WhatsApp farmer assistant",
+      "Secured a $25K USDC grant and designed Solana-based tokenization infrastructure from scratch"
+    ],
+    "concerns": [
+      "Pilot success doesn\u2019t prove scalable commercial traction beyond government tests",
+      "Energy-market tokenization faces heavy regulatory and adoption hurdles",
+      "Juggling multiple high-demand roles raises commitment and follow-through concerns"
+    ],
+    "verdict": "Strong builder with deep technical chops but unproven in scaling a highly regulated, complex market.",
+    "judge_score": 0.33,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 4.0,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_33",
+    "name": "Omkar Chavan",
+    "acceptance_probability": 0.1208,
+    "has_human": true,
+    "strengths": [
+      "Devised and implemented a per-spiral demand metric, boosting pilot machine sales by 26% across 36 machines.",
+      "Developed a refill-priority dashboard for 200+ machines, raising fill rates from 30% to 58% and driving 19% revenue growth.",
+      "Transformed qualitative operational inefficiencies into scalable data-driven processes that delivered measurable topline impact."
+    ],
+    "concerns": [
+      "No prior entrepreneurial or product-led founding experience, having only executed within corporate operations.",
+      "Reliant on retrospective operational fixes rather than pioneering a novel, scalable technology platform.",
+      "Potentially split focus given ongoing responsibilities in PE and operations, risking full-time commitment."
+    ],
+    "verdict": "Strong operator with proven impact but lacks the startup founding track record we seek.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 4.0,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_34",
+    "name": "Param Jain",
+    "acceptance_probability": 0.971,
+    "has_human": true,
+    "strengths": [
+      "Led Offerwall launch on Bejeweled Blitz boosting revenue to $80\u2013100K/week across 12 titles",
+      "Built and shipped MVPs for 12 startups through Yellow Monk venture studio",
+      "Owned end-to-end live-product decisions at EA impacting hundreds of thousands of players"
+    ],
+    "concerns": [
+      "No real-world traction or user metrics shown for the proposed customer insight OS",
+      "Space is crowded with analytics and UX incumbents offering similar solutions",
+      "Running a venture studio and a new OS simultaneously could dilute focus"
+    ],
+    "verdict": "Proven live-product leader from EA, but his customer-insight OS lacks early validation in a saturated market.",
+    "judge_score": 0.45,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 5.0,
+      "track": 4.0,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 1.0
+    }
+  },
+  {
+    "candidate_id": "candidate_35",
+    "name": "Pranjal Dixit",
+    "acceptance_probability": 0.0725,
+    "has_human": true,
+    "strengths": [
+      "Scaled Blitz Quick Commerce to $1M+ ARR and EBITDA positive in 9 months across 8 cities",
+      "Demonstrated cross-functional agility by owning product, growth, sales, data and HR functions",
+      "Proven ability to launch and scale heavy-ops business rapidly in a competitive market"
+    ],
+    "concerns": [
+      "No track record of building or shipping proprietary tech\u2014mostly operator roles on existing platforms",
+      "Idea is undeveloped and enters an already crowded space without clear differentiation",
+      "Frequent industry switches could signal lack of long-term focus on a single venture"
+    ],
+    "verdict": "Strong operator track record but lacks the technical depth and unique insight to stand out at this level.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.33,
+      "idea": 2.0,
+      "bs_risk": 2.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_36",
+    "name": "Priyanka Sahni",
+    "acceptance_probability": 0.9239,
+    "has_human": true,
+    "strengths": [
+      "Built Ruca Naturals to 500+ customers and steady revenue on zero outside capital",
+      "Delivered publishable biotech R&D at ReCode/Moderna and presented at ATS within four years",
+      "Wore all hats from formulation to direct sales, iterating rapidly in two demanding roles"
+    ],
+    "concerns": [
+      "Ruca\u2019s 500-customer base shows early traction but no sign of scalable growth or retention",
+      "\u2018Metabolic intelligence\u2019 platform is poorly scoped and likely competes with entrenched health-data players",
+      "Balancing full-time pharma and a consumer startup suggests potential distraction from core venture"
+    ],
+    "verdict": "Strong executor and generalist, but needs sharper focus and a differentiated health-tech thesis to impress.",
+    "judge_score": 0.42,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.0,
+      "track": 4.0,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_37",
+    "name": "Riya Kandekar",
+    "acceptance_probability": 0.1844,
+    "has_human": true,
+    "strengths": [
+      "Secured a formal partnership with the Ministry of Labour and Employment, showing high-level stakeholder credibility",
+      "Closed a $50M ARR contract at GiginAI, proving ability to drive major revenue deals",
+      "Raised $10M at a $50M pre-product valuation, indicating strong fundraising and investor trust"
+    ],
+    "concerns": [
+      "No direct product-building or technical leadership evidence\u2014primarily sales/operator background",
+      "Spread across multiple industries (Jobtech, Fintech, Health, Edtech), risking shallow focus",
+      "Fundraise at pre-product stage may reflect hype rather than validated product-market fit"
+    ],
+    "verdict": "Exceptional deal-maker with unproven product execution, making her a risky technical founder fit.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.2,
+      "track": 3.0,
+      "idea": 3.0,
+      "bs_risk": 4.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_38",
+    "name": "Rohan Prashanth",
+    "acceptance_probability": 0.1585,
+    "has_human": true,
+    "strengths": [
+      "Sold $400 of digital generative art and physical prints on Zora, showing real revenue from creative work",
+      "Grew an audience of 650 followers in a niche marketplace, demonstrating grassroots marketing and community building",
+      "Holds a Pure Math degree with SWE internships at Faire, Traba, and Fetchr, indicating strong analytical and coding skills"
+    ],
+    "concerns": [
+      "$400 in sales is too small to validate a sustainable business model or unit economics",
+      "Spreads focus across ML, frontend, design, apparel and aerospace, raising doubts about depth in any single area",
+      "Generative art market is crowded and low barrier to entry, lacking a clear moat or differentiated positioning"
+    ],
+    "verdict": "Technically adept with early traction in generative art but lacks a clear scalable strategy and defensible differentiation.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.8,
+      "track": 3.33,
+      "idea": 2.0,
+      "bs_risk": 3.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_39",
+    "name": "Saarthak Laturiya",
+    "acceptance_probability": 0.2316,
+    "has_human": true,
+    "strengths": [
+      "Led high-pressure, ambiguous initiatives at Mood Indigo with public accountability",
+      "Secured a McKinsey internship with PPO by tackling large-scale supply-chain problems",
+      "Developed investor perspective at Shastra VC, analyzing early-stage startups and markets"
+    ],
+    "concerns": [
+      "No record of shipping or monetizing a tech product\u2014mainly event management and consulting work",
+      "SME task automation is a crowded, generic space without clear unique insight",
+      "Juggling consulting, VC fellowship, and campus roles raises questions about sustained focus"
+    ],
+    "verdict": "Great at leading messy, high-stakes projects but lacks concrete product execution and a differentiated technology vision.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.4,
+      "track": 2.67,
+      "idea": 2.0,
+      "bs_risk": 3.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_40",
+    "name": "Saksham Aggarwal",
+    "acceptance_probability": 0.0669,
+    "has_human": true,
+    "strengths": [
+      "Designed and shipped distributed payment and reconciliation backends in fintech environments.",
+      "Self-taught research workflows to build and run LLM-based pentesting and visual reasoning pipelines.",
+      "Combined deep cybersecurity and AI expertise to drive experimental collaboration at a research lab."
+    ],
+    "concerns": [
+      "No visible MVP or customer traction for the property document safety layer.",
+      "Talk of LLM pentesting and benchmarks is rich in jargon but lacks clear deliverables or published results.",
+      "Recent pivots from fintech to AI research to property tech suggest unfocused priorities."
+    ],
+    "verdict": "Strong technical chops but unproven in attaining product-market traction and maintaining focus.",
+    "judge_score": 0.26,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_41",
+    "name": "Saksham Agrawal",
+    "acceptance_probability": 0.8731,
+    "has_human": true,
+    "strengths": [
+      "Built and launched DynamoGuard to production, now trusted by Experian, Intel, Lenovo, and Qualcomm",
+      "Solo-developed Ryumem, a novel persistent memory layer for agentic AI, and deployed it with real users",
+      "Scaled Edra Labs\u2019 unstructured data platform to 1M+ pages and cut deployment time by 25% using Pulumi and Kubernetes"
+    ],
+    "concerns": [
+      "Ryumem\u2019s user base and monetization strategy remain unproven beyond early adopters",
+      "Deep infrastructure skills may not translate to end-to-end startup execution and go-to-market focus",
+      "Wide span of interests (AI/ML, AR/VR, gaming) risks diluting effort on core idea"
+    ],
+    "verdict": "Outstanding systems track record but unclear product-market fit and focus may limit startup traction.",
+    "judge_score": 0.4,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.2,
+      "track": 4.67,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_42",
+    "name": "Samruddhi Bothara",
+    "acceptance_probability": 0.7231,
+    "has_human": true,
+    "strengths": [
+      "Scaled Powerplay ARR from $300k to $1M via targeted retention and upsell initiatives",
+      "Developed an on-demand ephemeral environment DevOps tool at Razorpay, showcasing deep system-level engineering",
+      "Gained unique domain insight from family\u2019s construction business and months of on-the-ground PropTech research"
+    ],
+    "concerns": [
+      "No proven experience or MVP in edtech despite domain claims",
+      "\u2018Hyperpersonalized edtech\u2019 is a crowded, buzzword-heavy space with weak defensibility",
+      "Recent pivot from PropTech to EdTech suggests potential lack of focus and domain commitment"
+    ],
+    "verdict": "Strong SaaS and PropTech operator, but the shift to undifferentiated edtech raises focus and differentiation concerns.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.0,
+      "track": 4.0,
+      "idea": 2.0,
+      "bs_risk": 3.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_43",
+    "name": "Shobhit Khurana",
+    "acceptance_probability": 0.2239,
+    "has_human": true,
+    "strengths": [
+      "Built an AI-native SaaS at 19, securing 10+ paying NGO customers in 2 months",
+      "Earned recognition from Google Startups Bootcamp and BITS incubator under severe resource constraints",
+      "Operated and scaled AI-driven products at J.P. Morgan, showing enterprise\u2010grade delivery"
+    ],
+    "concerns": [
+      "NGO SaaS traction stalled at ~10 customers with no clear roadmap to broader markets",
+      "Resume spans too many verticals, suggesting lack of focused depth",
+      "Running a consulting agency alongside product development hints at potential distractions"
+    ],
+    "verdict": "Promising AI builder with early wins but needs sharper focus and proof of scalable traction.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 3.0,
+      "track": 3.33,
+      "idea": 4.0,
+      "bs_risk": 3.0,
+      "coach_risk": 3.0
+    }
+  },
+  {
+    "candidate_id": "candidate_44",
+    "name": "Siddansh Bohra",
+    "acceptance_probability": 0.8944,
+    "has_human": true,
+    "strengths": [
+      "Scaled Meesho\u2019s Warehousing-as-a-Service from 0 to 50K orders/day across 3 warehouses and 400+ suppliers, driving profitability through a redesigned rate card",
+      "Patented an ML optimizer at Samsung and built agentic AI systems using LangGraph and Python-based multi-competency processors",
+      "Automated claims processing to save 0.7 INR per order and eliminate 3 FTEs, demonstrating direct cost impact"
+    ],
+    "concerns": [
+      "All scaling achievements occurred within large corporate teams, with no track record of founding or leading a standalone startup under extreme uncertainty",
+      "No concrete venture idea presented, making it unclear what he\u2019ll actually build or validate in the program",
+      "Transition from big firms to this accelerator suggests he\u2019s exploring rather than fully committed to a single high-risk vision"
+    ],
+    "verdict": "A top-tier operator with stellar metrics but unproven as a standalone founder without a clear startup vision.",
+    "judge_score": 0.45,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.2,
+      "track": 4.33,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_45",
+    "name": "Sparsh Badjate",
+    "acceptance_probability": 0.0783,
+    "has_human": true,
+    "strengths": [
+      "Led a \u20b91.5 cr government project to reconcile land records with satellite imagery and earned DoLR recognition",
+      "As founding engineer at Terrastack integrated multi-layer geospatial data across seven states",
+      "Cross-domain internships in quant trading and robotics signal strong technical adaptability"
+    ],
+    "concerns": [
+      "No user traction or revenue metrics provided for the early-stage edtech startup",
+      "\u2018Hyperpersonalized edtech\u2019 is a crowded buzzword with unclear unique insight",
+      "Sharp pivot from geospatial/finance to edtech raises questions about long-term focus"
+    ],
+    "verdict": "Outstanding geospatial builder but undifferentiated edtech play and weak early traction limit upside.",
+    "judge_score": 0.33,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 3.67,
+      "idea": 2.0,
+      "bs_risk": 2.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_46",
+    "name": "Surya Maddula",
+    "acceptance_probability": 0.1118,
+    "has_human": true,
+    "strengths": [
+      "Secured a granted patent in 8 months (record time) with national and international filings",
+      "Architected and shipped a full data pipeline and end-to-end product in just 6 weeks",
+      "Demonstrated cross-stack fluency by combining AI, IoT, and computer vision into one cohesive solution"
+    ],
+    "concerns": [
+      "No disclosed user growth or revenue to validate real-world impact",
+      "Resume loaded with broad buzzwords (ML, IoT, electronics) but lacks deep case studies",
+      "At 18 and holding multiple advisory/resident roles, may struggle to focus and take feedback"
+    ],
+    "verdict": "Early technical achievements stand out, but murky traction and potential overextension raise real concerns.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 4.33,
+      "idea": 3.0,
+      "bs_risk": 4.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_47",
+    "name": "Tarun A",
+    "acceptance_probability": 0.0012,
+    "has_human": true,
+    "strengths": [
+      "Mobilized cross-IIT network to solve a deep blockchain challenge in under a month",
+      "Led end-to-end design and build of a Formula Student race car, demonstrating hardware prototyping chops",
+      "Drove EV and sustainable packaging projects at Ather Energy and ITC, showing domain experience"
+    ],
+    "concerns": [
+      "No real users or measurable impact from blockchain or AR/VR prototypes",
+      "Spreads focus across many techs without evidence of deep mastery",
+      "Supply chain transparency is overcrowded with undifferentiated solutions"
+    ],
+    "verdict": "Technically versatile but lacks focused traction or a standout differentiated idea.",
+    "judge_score": 0.25,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 1.0,
+      "track": 2.67,
+      "idea": 2.0,
+      "bs_risk": 4.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_48",
+    "name": "Tejesh Vaish",
+    "acceptance_probability": 0.1119,
+    "has_human": true,
+    "strengths": [
+      "Built multi-tenant SOC infra from scratch to serve Visa, SoftBank, Infosys et al.",
+      "Led a team at Abacus.ai to process 50TB+/mo and ship 10K daily LLM API calls",
+      "Side projects show rapid end-to-end launches (Homeo-AI with 1K users, resume generator)"
+    ],
+    "concerns": [
+      "Portfolio is broad but lacks a single clear product direction or deep traction beyond proof-of-concept",
+      "Core strength is infra; limited evidence of consumer or go-to-market leadership",
+      "Multiple side projects dilute focus and raise execution follow-through questions"
+    ],
+    "verdict": "Extremely capable engineer but needs sharper focus and stronger market traction to stand out.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 4.33,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_49",
+    "name": "Vihan Singh",
+    "acceptance_probability": 0.9997,
+    "has_human": true,
+    "strengths": [
+      "Bootstrapped a quant trading firm to $30M+ profits from zero capital or connections",
+      "Authored biophysics and cutting-edge VLM research demonstrating deep technical chops",
+      "Built and scaled proprietary trading infra that thrived across regimes and regulations"
+    ],
+    "concerns": [
+      "No prior product or client traction in AI infrastructure, a capital-intensive crowded market",
+      "Recent pivot from trading to AI risks diluting focus and repeat execution",
+      "Heavy regulatory and security demands in financial AI could slow deployment"
+    ],
+    "verdict": "An elite quant executor now venturing into crowded AI infra\u2014high upside but unproven at scale.",
+    "judge_score": 0.6,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.8,
+      "track": 4.67,
+      "idea": 4.0,
+      "bs_risk": 2.0,
+      "coach_risk": 2.0
+    }
+  },
+  {
+    "candidate_id": "candidate_50",
+    "name": "Vinayak Agarwal",
+    "acceptance_probability": 0.1035,
+    "has_human": true,
+    "strengths": [
+      "Bootstrapped InspireAI to 1k+ users and $10k revenue in 3 months with zero marketing spend",
+      "Delivered full NBFC lending stack in 4 months at 1/5th the cost of legacy vendors",
+      "Iterated daily with 3+ hours of user calls to achieve 2%+ paid conversion early"
+    ],
+    "concerns": [
+      "Shifting between startups, enterprise sales, lending and energy suggests missing long-term focus",
+      "1000 users of a GenAI marketing tool is early proof, not a repeatable, scalable GTM",
+      "Underestimating regulatory, legal and distribution complexities in energy financing"
+    ],
+    "verdict": "Impressive bootstrapped execution but lacks focus and a clear path to scale in a heavy-bar regulatory domain.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.0,
+      "track": 4.33,
+      "idea": 3.0,
+      "bs_risk": 3.0,
+      "coach_risk": 4.0
+    }
+  },
+  {
+    "candidate_id": "candidate_51",
+    "name": "Vishal Agarwal",
+    "acceptance_probability": 0.9071,
+    "has_human": true,
+    "strengths": [
+      "Architected and launched Space AI integrating LLM agents for content creation and message automation on Instagram and LinkedIn.",
+      "Independently built and managed the entire full-stack infrastructure\u2014from frontend dashboards to backend workflows and data pipelines.",
+      "Leveraged rapid iteration skills from early engineering role at YC-backed Flutterflow to ship product features swiftly."
+    ],
+    "concerns": [
+      "No disclosed paying customers or revenue figures, leaving product-market fit unvalidated.",
+      "Marketing automation space is crowded with well-funded competitors and few barriers to entry.",
+      "Frequent use of terms like \u201cAI operating system\u201d and \u201cBig Data Learning\u201d feels more buzzword-driven than differentiated."
+    ],
+    "verdict": "Technically impressive founder who still needs to prove traction and carve out a unique position in a saturated market.",
+    "judge_score": 0.38,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 4.6,
+      "track": 3.33,
+      "idea": 3.0,
+      "bs_risk": 4.0,
+      "coach_risk": 1.0
+    }
+  },
+  {
+    "candidate_id": "candidate_52",
+    "name": "Yashraj Shukla",
+    "acceptance_probability": 0.1343,
+    "has_human": true,
+    "strengths": [
+      "Single-handedly secured a $2.5M government contract at a seed startup",
+      "Launched a side-project alternative to a $300M ARR business (Fivetran)",
+      "Built and ran notification/auth services at 30k RPS, saving $25k/mo"
+    ],
+    "concerns": [
+      "No user or revenue traction reported for his 7 indie launches or the Fivetran clone",
+      "Entering an already crowded and capital-intensive ETL/data pipeline market",
+      "Strong technical chops but lacks demonstrated go-to-market leadership"
+    ],
+    "verdict": "Technically adept and rapid mover, yet unproven traction coupled with a crowded market raises risk.",
+    "judge_score": 0.35,
+    "top_features": [
+      "forecast_pct_norm",
+      "human_depth_vs_bs",
+      "adv_person_signal",
+      "human_coachability",
+      "human_founder_vibe"
+    ],
+    "scores": {
+      "person": 2.8,
+      "track": 4.0,
+      "idea": 3.0,
+      "bs_risk": 2.0,
+      "coach_risk": 3.0
+    }
+  }
+]

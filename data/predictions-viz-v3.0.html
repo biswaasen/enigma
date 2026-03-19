@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidate Predictions v3.0</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --surface2: #1c1c26;
+      --border: #2a2a38;
+      --text: #e2e2f0;
+      --muted: #6b6b8a;
+      --green: #22c55e;
+      --blue: #60a5fa;
+      --purple: #a78bfa;
+      --red: #f87171;
+      --yellow: #fbbf24;
+      --sel-glow: rgba(34,197,94,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .page { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+    /* Header */
+    .header { margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+    .header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .meta { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .meta-section { font-size: 0.8rem; color: var(--muted); }
+    .meta-section strong { color: var(--text); }
+    .meta-bullets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+    .meta-tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.55rem; font-size: 0.75rem; color: var(--muted); }
+
+    /* Stats */
+    .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1.2rem; }
+    .stat-val { font-size: 1.8rem; font-weight: 700; }
+    .stat-val.green { color: var(--green); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Cards */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 0.9rem; }
+    .card.selected { border-color: var(--green); background: var(--sel-glow); box-shadow: 0 0 0 1px rgba(34,197,94,0.2); }
+    .card-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+    .rank-badge { width: 28px; height: 28px; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .rank-badge.sel { background: rgba(34,197,94,0.15); border-color: var(--green); color: var(--green); }
+    .card-name { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .name { font-weight: 600; font-size: 0.97rem; }
+    .badge { font-size: 0.65rem; border-radius: 3px; padding: 0.1rem 0.4rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+    .badge.human { background: rgba(96,165,250,0.15); color: var(--blue); border-color: rgba(96,165,250,0.3); }
+    .badge.inferred { background: rgba(167,139,250,0.1); color: var(--purple); border-color: rgba(167,139,250,0.2); }
+
+    /* Prob bar */
+    .prob-bar-wrap { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-shrink: 0; }
+    .prob-bar { height: 6px; border-radius: 3px; min-width: 2px; transition: width 0.3s; }
+    .prob-val { font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 36px; text-align: right; }
+
+    /* Verdict */
+    .verdict { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; font-style: italic; border-left: 2px solid var(--border); padding-left: 0.7rem; line-height: 1.5; }
+
+    /* Score dots */
+    .scores-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .score-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .score-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .dots { display: flex; gap: 3px; }
+    .dot { width: 8px; height: 8px; border-radius: 2px; }
+    .dot.empty { background: var(--border); }
+    .dot.green { background: var(--green); }
+    .dot.blue { background: var(--blue); }
+    .dot.purple { background: var(--purple); }
+    .dot.red { background: var(--red); }
+
+    /* Reasons */
+    .reasons-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .reasons-col {}
+    .reasons-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin-bottom: 0.4rem; }
+    .green-title { color: var(--green); }
+    .red-title { color: var(--red); }
+    .reasons-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+    .reasons-list li { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+    /* Filter bar */
+    .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+    .filter-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--green); color: var(--green); background: rgba(34,197,94,0.08); }
+
+    @media (max-width: 600px) {
+      .reasons-row { grid-template-columns: 1fr; }
+      .prob-bar-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>Candidate Selection Predictions — v3.0</h1>
+    <div class="meta">
+      <div class="meta-section"><strong>Core:</strong> Judgment + Research thesis + Statistical ensemble</div>
+      <div class="meta-bullets">
+        <span class="meta-tag">Multi-LLM: Advocate + Skeptic + Judge per candidate</span>
+        <span class="meta-tag">Counter-thought: skeptic penalises BS + coachability risk</span>
+        <span class="meta-tag">Ensemble: 40% GBM + 30% LR + 30% composite</span>
+        <span class="meta-tag">In-person scores anchor; exp-inferred when missing</span>
+        <span class="meta-tag">Base rate: 30% (~15/52)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val">52</div><div class="stat-label">Candidates</div></div>
+    <div class="stat"><div class="stat-val green">20</div><div class="stat-label">Selected (top 30%)</div></div>
+    <div class="stat"><div class="stat-val">52</div><div class="stat-label">With in-person scores</div></div>
+    <div class="stat"><div class="stat-val">0</div><div class="stat-label">Inferred from exp</div></div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filter('all')">All</button>
+    <button class="filter-btn" onclick="filter('selected')">Selected only</button>
+    <button class="filter-btn" onclick="filter('human')">In-person only</button>
+    <button class="filter-btn" onclick="filter('inferred')">Inferred only</button>
+  </div>
+
+  <div id="cards">
+    
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">1</div>
+    <div class="card-name">
+      <span class="name">Vihan Singh</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:100%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">100%</span></div>
+  </div>
+  <div class="verdict">An elite quant executor now venturing into crowded AI infra—high upside but unproven at scale.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Bootstrapped a quant trading firm to $30M+ profits from zero capital or connections</li><li>✦ Authored biophysics and cutting-edge VLM research demonstrating deep technical chops</li><li>✦ Built and scaled proprietary trading infra that thrived across regimes and regulations</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No prior product or client traction in AI infrastructure, a capital-intensive crowded market</li><li>⚠ Recent pivot from trading to AI risks diluting focus and repeat execution</li><li>⚠ Heavy regulatory and security demands in financial AI could slow deployment</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">2</div>
+    <div class="card-name">
+      <span class="name">Dhruv Chauhan</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:98%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">98%</span></div>
+  </div>
+  <div class="verdict">A stellar DeFi infrastructure builder whose new investing startup risks getting lost in a crowded, unvalidated market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and maintains Messari’s DeFi analytics framework indexing 200+ protocols with production usage by top platforms</li><li>✦ Designed scalable abstractions for heterogeneous blockchain data ensuring high accuracy and performance</li><li>✦ Demonstrated leadership by coordinating cross-functional contributors and evolving the system over several years</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Equera has no public traction or user metrics to validate product–market fit</li><li>⚠ Simplifying global investing is a crowded space with entrenched incumbents and regulatory hurdles</li><li>⚠ Framework success in DeFi analytics may not translate to consumer-facing investing product</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">3</div>
+    <div class="card-name">
+      <span class="name">Param Jain</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:97%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">97%</span></div>
+  </div>
+  <div class="verdict">Proven live-product leader from EA, but his customer-insight OS lacks early validation in a saturated market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Led Offerwall launch on Bejeweled Blitz boosting revenue to $80–100K/week across 12 titles</li><li>✦ Built and shipped MVPs for 12 startups through Yellow Monk venture studio</li><li>✦ Owned end-to-end live-product decisions at EA impacting hundreds of thousands of players</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No real-world traction or user metrics shown for the proposed customer insight OS</li><li>⚠ Space is crowded with analytics and UX incumbents offering similar solutions</li><li>⚠ Running a venture studio and a new OS simultaneously could dilute focus</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">4</div>
+    <div class="card-name">
+      <span class="name">Kaushik Kumar</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:97%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">97%</span></div>
+  </div>
+  <div class="verdict">An exceptionally fast, deep technical founder with enterprise traction, though his penchant for new pivots may challenge long-term focus.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and exited Blockflow by 24, powering Circle’s USDC data and acquired in-market</li><li>✦ Pivoted from a college lending protocol to unblock a fundamental blockchain infrastructure gap</li><li>✦ Engineered a sub-200ms multi-chain indexing system serving 12 chains at enterprise scale</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Has repeatedly shifted focus (lending→blockchain infra→AI), risking dispersion of effort</li><li>⚠ Juggling multiple roles (exits, founding engineer stints, side projects) could dilute dedication</li><li>⚠ Limited evidence of leading large teams post-acquisition scale</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">5</div>
+    <div class="card-name">
+      <span class="name">Aastha Gupta</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:96%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">96%</span></div>
+  </div>
+  <div class="verdict">Impressive early traction and AI-femtech insight are offset by potential commoditization in a crowded mental health companion market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Grew NRI therapy matchmaking to INR 200k MRR demonstrating real revenue traction</li><li>✦ Onboarded 2,500 beta users in 1.5 weeks purely via creative offline outreach</li><li>✦ Building AI companions for mental health and maternity with domain-specific ML models</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Unproven path from 3,000 active users to sustainable monetization</li><li>⚠ Market for AI mental health companions is already crowded with well-funded incumbents</li><li>⚠ Lacks clarity on proprietary tech or data moat to fend off copycats</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">6</div>
+    <div class="card-name">
+      <span class="name">Ever Bright Chakma</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:95%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">95%</span></div>
+  </div>
+  <div class="verdict">Promising hands-on execution in sustainable materials but needs clearer business model and defensible tech differentiation.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built a novel technical textile from pineapple waste in a zero‐capital, cross‐continental collaboration</li><li>✦ Organized and empowered a cooperative of 65 indigenous farmers, eliminating exploitative middlemen</li><li>✦ Demonstrated domain expertise in material science and circular economy with hands-on lifecycle assessment</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No clear commercial traction or revenue model beyond pilot fabrication</li><li>⚠ Unclear how immutable provenance layer differs from existing blockchain traceability tools</li><li>⚠ Team confidence only at 50%, raising questions about focus and resources</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">7</div>
+    <div class="card-name">
+      <span class="name">Biswarup Sen</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:94%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">94%</span></div>
+  </div>
+  <div class="verdict">Strong technical pedigree but unclear path to differentiation and scale.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built Algabay AI to 80% accuracy and earned top-5 in Startup India grant</li><li>✦ Cut AI API costs by $120k/year at Dukaan through custom orchestrator improvements</li><li>✦ Self-taught from cyber cafe to multiple founding-engineer roles and now leading Mily</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Algabay AI reached no clear user or revenue scale beyond grant funding</li><li>⚠ Mily’s AI assistant idea is generic in an overcrowded market</li><li>⚠ Stock-prediction claims may be overfitted without real market traction</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">8</div>
+    <div class="card-name">
+      <span class="name">Priyanka Sahni</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:92%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">92%</span></div>
+  </div>
+  <div class="verdict">Strong executor and generalist, but needs sharper focus and a differentiated health-tech thesis to impress.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built Ruca Naturals to 500+ customers and steady revenue on zero outside capital</li><li>✦ Delivered publishable biotech R&amp;D at ReCode/Moderna and presented at ATS within four years</li><li>✦ Wore all hats from formulation to direct sales, iterating rapidly in two demanding roles</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Ruca’s 500-customer base shows early traction but no sign of scalable growth or retention</li><li>⚠ ‘Metabolic intelligence’ platform is poorly scoped and likely competes with entrenched health-data players</li><li>⚠ Balancing full-time pharma and a consumer startup suggests potential distraction from core venture</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">9</div>
+    <div class="card-name">
+      <span class="name">Vishal Agarwal</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:91%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">91%</span></div>
+  </div>
+  <div class="verdict">Technically impressive founder who still needs to prove traction and carve out a unique position in a saturated market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Architected and launched Space AI integrating LLM agents for content creation and message automation on Instagram and LinkedIn.</li><li>✦ Independently built and managed the entire full-stack infrastructure—from frontend dashboards to backend workflows and data pipelines.</li><li>✦ Leveraged rapid iteration skills from early engineering role at YC-backed Flutterflow to ship product features swiftly.</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No disclosed paying customers or revenue figures, leaving product-market fit unvalidated.</li><li>⚠ Marketing automation space is crowded with well-funded competitors and few barriers to entry.</li><li>⚠ Frequent use of terms like “AI operating system” and “Big Data Learning” feels more buzzword-driven than differentiated.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">10</div>
+    <div class="card-name">
+      <span class="name">Chaitanya Keshri</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:90%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">90%</span></div>
+  </div>
+  <div class="verdict">Technically brilliant but unproven in startup execution and facing a long, capital-intensive runway.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and deployed a 6-DOF re-entry simulator used for DGCA/IN-SPACe regulatory approvals</li><li>✦ Led IIT Bombay’s neural-network-augmented aerodynamic solver for LAT Aerospace at a competitive tech meet</li><li>✦ Combined ML with autonomous drone navigation during research at Kyoto University and internship at Gulfstream</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No clear customer or revenue beyond internal/regulatory use</li><li>⚠ Aerospace autonomy demands deep capital, regulatory and manufacturing cycles</li><li>⚠ Scope spans ML, robotics and aerospace without a defined MVP or go-to-market path</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">11</div>
+    <div class="card-name">
+      <span class="name">Harsh Solanki</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:90%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">90%</span></div>
+  </div>
+  <div class="verdict">Impressive technical chops but unproven execution and market differentiation make this a high-risk play.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Solo-led design of India’s first full-scale private ramjet engine secured NIDHI PRAYAS grant</li><li>✦ Direct collaboration with DRDO and DRDL scientists shows credible technical validation</li><li>✦ Combines cross-functional business acumen from Unilever with deep aerospace expertise</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No working prototype or performance data despite grand claims</li><li>⚠ Damage detection for aircraft is a crowded space with unclear defensibility</li><li>⚠ Solo founder risk: heavy technical load and unclear go-to-market capability</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">12</div>
+    <div class="card-name">
+      <span class="name">Siddansh Bohra</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:89%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">89%</span></div>
+  </div>
+  <div class="verdict">A top-tier operator with stellar metrics but unproven as a standalone founder without a clear startup vision.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled Meesho’s Warehousing-as-a-Service from 0 to 50K orders/day across 3 warehouses and 400+ suppliers, driving profitability through a redesigned rate card</li><li>✦ Patented an ML optimizer at Samsung and built agentic AI systems using LangGraph and Python-based multi-competency processors</li><li>✦ Automated claims processing to save 0.7 INR per order and eliminate 3 FTEs, demonstrating direct cost impact</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ All scaling achievements occurred within large corporate teams, with no track record of founding or leading a standalone startup under extreme uncertainty</li><li>⚠ No concrete venture idea presented, making it unclear what he’ll actually build or validate in the program</li><li>⚠ Transition from big firms to this accelerator suggests he’s exploring rather than fully committed to a single high-risk vision</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">13</div>
+    <div class="card-name">
+      <span class="name">Saksham Agrawal</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:87%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">87%</span></div>
+  </div>
+  <div class="verdict">Outstanding systems track record but unclear product-market fit and focus may limit startup traction.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and launched DynamoGuard to production, now trusted by Experian, Intel, Lenovo, and Qualcomm</li><li>✦ Solo-developed Ryumem, a novel persistent memory layer for agentic AI, and deployed it with real users</li><li>✦ Scaled Edra Labs’ unstructured data platform to 1M+ pages and cut deployment time by 25% using Pulumi and Kubernetes</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Ryumem’s user base and monetization strategy remain unproven beyond early adopters</li><li>⚠ Deep infrastructure skills may not translate to end-to-end startup execution and go-to-market focus</li><li>⚠ Wide span of interests (AI/ML, AR/VR, gaming) risks diluting effort on core idea</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">14</div>
+    <div class="card-name">
+      <span class="name">Gauresh Garg</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:84%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">84%</span></div>
+  </div>
+  <div class="verdict">Strong GTM operator but lacks technical depth and faces high execution risk in a crowded deal-sourcing space.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and monetized a content platform with 150+ creators onboarded on day one</li><li>✦ Drove $1.6M direct and $6M attributable revenue for 24 brands through rapid GTM ops</li><li>✦ Assembled a 3-person inbound GTM team in 4 days and delivered 46% revenue growth in 3 months</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No history of building scalable tech products—track record is service-based consulting</li><li>⚠ Pitch leans on GTM jargon without proprietary data or defensible technology</li><li>⚠ History of jumping between consulting and startups raises focus and commitment concerns</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">15</div>
+    <div class="card-name">
+      <span class="name">Naveen Venkat</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:83%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">83%</span></div>
+  </div>
+  <div class="verdict">Technically exceptional founder with open-source traction but lacking clear commercial validation in a capital-intensive market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built RTLViz MCP open-source tool with 10K+ downloads for RTL engineers</li><li>✦ Developed PD Code AI-driven physical design automation outperforming AlphaChip and AutoDMP on PPA benchmarks</li><li>✦ Combines deep semiconductor domain expertise with advanced ML/LLM system design</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No paying customers or revenue proof beyond open-source usage</li><li>⚠ Semiconductor EDA is capital-intensive with multi-year sales cycles</li><li>⚠ Lacks evidence of go-to-market or team scaling experience</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">16</div>
+    <div class="card-name">
+      <span class="name">Dr. Abhinav Ram Aurange</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:83%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">83%</span></div>
+  </div>
+  <div class="verdict">Strong healthcare credentials and early traction in AI-powered trials are offset by unclear tech execution and market differentiation.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and pivoted a live diabetes health-tech platform into an AI-driven clinical-grade voice agent integrated with EHR</li><li>✦ Earned a COO role in biotech drug-repurposing trials at 24, owning partnerships, fundraising, protocol dev, and multi-stakeholder execution</li><li>✦ Demonstrated domain expertise from front-line ER care to pharmacovigilance with non-obvious integration of voice AI in regulated workflows</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Traction metrics (users, revenue, trial outcomes) aren’t disclosed, making scale proof thin</li><li>⚠ Pitch leans on buzz-heavy terms (clinical-grade AI, ops agents) without clear IP or technical moats</li><li>⚠ Balancing an MBBS career and leading complex trials raises questions around full-time founder bandwidth</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">17</div>
+    <div class="card-name">
+      <span class="name">Aakarshan Saxena</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:79%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">79%</span></div>
+  </div>
+  <div class="verdict">Strong operator with real traction but needs tighter focus and broader market proof to justify top-tier selection.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Generated ₹40L+ revenue serving 1,000+ guests at MahaKumbh with zero playbook, proving raw execution chops</li><li>✦ Built two AI platforms (clothing design, legal research) and multiple robotics demos between ages 17–23, showing rapid iteration</li><li>✦ Identified front-desk pain in real time at the world’s largest gathering, pivoted to GydeXP with deep domain insight</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Hospitality MVP was event-specific; unclear repeats or broader validation outside Mela context</li><li>⚠ Describes expertise across too many verticals (legal AI, clothing AI, robotics, travel), raising focus concerns</li><li>⚠ Travel tech incumbents and WhatsApp–based alternatives exist; value prop and defensibility need sharpening</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">18</div>
+    <div class="card-name">
+      <span class="name">Aman Pandit</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:78%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">78%</span></div>
+  </div>
+  <div class="verdict">Impressive early traction and hustle, but serial pivots and a crowded, undifferentiated VC-sourcing idea undermine confidence.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Negotiating a 5-figure acquisition for his AI startup shows real traction</li><li>✦ Generated $50K in enterprise contracts in under 4 weeks as first GTM hire</li><li>✦ Built a 50K-member esports community and managed $500K in prize pools</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Has launched and shut down numerous ventures, signaling potential lack of long-term focus</li><li>⚠ Emphasizes GTM wins over clear evidence of deep technical contributions</li><li>⚠ Deal sourcing for VCs is a crowded space with few defensible moats</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">19</div>
+    <div class="card-name">
+      <span class="name">Nimay Shah</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:72%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">72%</span></div>
+  </div>
+  <div class="verdict">Promising hardware expertise but lacks commercial traction and a clear, differentiated business model.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and validated a concrete-embedded strain sensor that reliably measures structural stress in real materials</li><li>✦ Executed over 100 design iterations to optimize sensor durability and data accuracy under harsh conditions</li><li>✦ Leveraged interdisciplinary expertise in electronics, control systems, and data platforms to tackle infrastructure monitoring</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No evidence of market adoption or commercial pilots with construction partners</li><li>⚠ Claims broad domain expertise (AI, fintech, crypto) without detailed proof in each area</li><li>⚠ Academic and leadership commitments may split focus from pushing a startup to scale</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card selected">
+  <div class="card-header">
+    <div class="rank-badge sel">20</div>
+    <div class="card-name">
+      <span class="name">Samruddhi Bothara</span>
+      <span class="badge">Selected</span>
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:72%;background:#22c55e"></div><span class="prob-val" style="color:#22c55e">72%</span></div>
+  </div>
+  <div class="verdict">Strong SaaS and PropTech operator, but the shift to undifferentiated edtech raises focus and differentiation concerns.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled Powerplay ARR from $300k to $1M via targeted retention and upsell initiatives</li><li>✦ Developed an on-demand ephemeral environment DevOps tool at Razorpay, showcasing deep system-level engineering</li><li>✦ Gained unique domain insight from family’s construction business and months of on-the-ground PropTech research</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No proven experience or MVP in edtech despite domain claims</li><li>⚠ ‘Hyperpersonalized edtech’ is a crowded, buzzword-heavy space with weak defensibility</li><li>⚠ Recent pivot from PropTech to EdTech suggests potential lack of focus and domain commitment</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">21</div>
+    <div class="card-name">
+      <span class="name">jyoti agrawal</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:26%;background:#f87171"></div><span class="prob-val" style="color:#f87171">26%</span></div>
+  </div>
+  <div class="verdict">Technically world-class founder, but her product vision is too generic and untested for a top-tier accelerator.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Redesigned Cohesity’s distributed task scheduler to resolve deadlocks and boost production throughput.</li><li>✦ Built and deployed low-latency C++ trading systems for high-frequency index options.</li><li>✦ Graduated IIT Kharagpur with top GPA and transitioned smoothly between systems engineering and quantitative research.</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No track record of launching customer-facing products or driving user adoption.</li><li>⚠ ‘AI systems to predict the future’ is vague, crowded and lacks clear differentiation.</li><li>⚠ Past roles have been solid engineering gigs but show no lean startup or MVP delivery pattern.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">22</div>
+    <div class="card-name">
+      <span class="name">Saarthak Laturiya</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:23%;background:#f87171"></div><span class="prob-val" style="color:#f87171">23%</span></div>
+  </div>
+  <div class="verdict">Great at leading messy, high-stakes projects but lacks concrete product execution and a differentiated technology vision.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Led high-pressure, ambiguous initiatives at Mood Indigo with public accountability</li><li>✦ Secured a McKinsey internship with PPO by tackling large-scale supply-chain problems</li><li>✦ Developed investor perspective at Shastra VC, analyzing early-stage startups and markets</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No record of shipping or monetizing a tech product—mainly event management and consulting work</li><li>⚠ SME task automation is a crowded, generic space without clear unique insight</li><li>⚠ Juggling consulting, VC fellowship, and campus roles raises questions about sustained focus</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">23</div>
+    <div class="card-name">
+      <span class="name">Shobhit Khurana</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:22%;background:#f87171"></div><span class="prob-val" style="color:#f87171">22%</span></div>
+  </div>
+  <div class="verdict">Promising AI builder with early wins but needs sharper focus and proof of scalable traction.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built an AI-native SaaS at 19, securing 10+ paying NGO customers in 2 months</li><li>✦ Earned recognition from Google Startups Bootcamp and BITS incubator under severe resource constraints</li><li>✦ Operated and scaled AI-driven products at J.P. Morgan, showing enterprise‐grade delivery</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ NGO SaaS traction stalled at ~10 customers with no clear roadmap to broader markets</li><li>⚠ Resume spans too many verticals, suggesting lack of focused depth</li><li>⚠ Running a consulting agency alongside product development hints at potential distractions</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">24</div>
+    <div class="card-name">
+      <span class="name">Riya Kandekar</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:18%;background:#f87171"></div><span class="prob-val" style="color:#f87171">18%</span></div>
+  </div>
+  <div class="verdict">Exceptional deal-maker with unproven product execution, making her a risky technical founder fit.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Secured a formal partnership with the Ministry of Labour and Employment, showing high-level stakeholder credibility</li><li>✦ Closed a $50M ARR contract at GiginAI, proving ability to drive major revenue deals</li><li>✦ Raised $10M at a $50M pre-product valuation, indicating strong fundraising and investor trust</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No direct product-building or technical leadership evidence—primarily sales/operator background</li><li>⚠ Spread across multiple industries (Jobtech, Fintech, Health, Edtech), risking shallow focus</li><li>⚠ Fundraise at pre-product stage may reflect hype rather than validated product-market fit</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">25</div>
+    <div class="card-name">
+      <span class="name">Rohan Prashanth</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:16%;background:#f87171"></div><span class="prob-val" style="color:#f87171">16%</span></div>
+  </div>
+  <div class="verdict">Technically adept with early traction in generative art but lacks a clear scalable strategy and defensible differentiation.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Sold $400 of digital generative art and physical prints on Zora, showing real revenue from creative work</li><li>✦ Grew an audience of 650 followers in a niche marketplace, demonstrating grassroots marketing and community building</li><li>✦ Holds a Pure Math degree with SWE internships at Faire, Traba, and Fetchr, indicating strong analytical and coding skills</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ $400 in sales is too small to validate a sustainable business model or unit economics</li><li>⚠ Spreads focus across ML, frontend, design, apparel and aerospace, raising doubts about depth in any single area</li><li>⚠ Generative art market is crowded and low barrier to entry, lacking a clear moat or differentiated positioning</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">26</div>
+    <div class="card-name">
+      <span class="name">Harsh Chauhan</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:16%;background:#f87171"></div><span class="prob-val" style="color:#f87171">16%</span></div>
+  </div>
+  <div class="verdict">Impressive quantitative and technical chops are tempered by unclear market traction and split domain focus.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built a data pipeline processing ~2 billion market records and backtested signals to Sharpe ratios of 1.52 and 1.81</li><li>✦ Launched an end-to-end cross-border sourcing platform from customer discovery to investor discussions with Nexus, Accel, and Lightspeed</li><li>✦ Delivered a 30% revenue lift at a prior startup through staffing strategies and client negotiations</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Cross-border sourcing space is crowded and traction metrics for his platform aren’t disclosed</li><li>⚠ Switching between quant finance and e-commerce may dilute focus and long-term commitment</li><li>⚠ Building pipelines and models is impressive but doesn’t guarantee operational success at scale</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">27</div>
+    <div class="card-name">
+      <span class="name">Yashraj Shukla</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:13%;background:#f87171"></div><span class="prob-val" style="color:#f87171">13%</span></div>
+  </div>
+  <div class="verdict">Technically adept and rapid mover, yet unproven traction coupled with a crowded market raises risk.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Single-handedly secured a $2.5M government contract at a seed startup</li><li>✦ Launched a side-project alternative to a $300M ARR business (Fivetran)</li><li>✦ Built and ran notification/auth services at 30k RPS, saving $25k/mo</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No user or revenue traction reported for his 7 indie launches or the Fivetran clone</li><li>⚠ Entering an already crowded and capital-intensive ETL/data pipeline market</li><li>⚠ Strong technical chops but lacks demonstrated go-to-market leadership</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">28</div>
+    <div class="card-name">
+      <span class="name">Omkar Chavan</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:12%;background:#f87171"></div><span class="prob-val" style="color:#f87171">12%</span></div>
+  </div>
+  <div class="verdict">Strong operator with proven impact but lacks the startup founding track record we seek.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Devised and implemented a per-spiral demand metric, boosting pilot machine sales by 26% across 36 machines.</li><li>✦ Developed a refill-priority dashboard for 200+ machines, raising fill rates from 30% to 58% and driving 19% revenue growth.</li><li>✦ Transformed qualitative operational inefficiencies into scalable data-driven processes that delivered measurable topline impact.</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No prior entrepreneurial or product-led founding experience, having only executed within corporate operations.</li><li>⚠ Reliant on retrospective operational fixes rather than pioneering a novel, scalable technology platform.</li><li>⚠ Potentially split focus given ongoing responsibilities in PE and operations, risking full-time commitment.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">29</div>
+    <div class="card-name">
+      <span class="name">Tejesh Vaish</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:11%;background:#f87171"></div><span class="prob-val" style="color:#f87171">11%</span></div>
+  </div>
+  <div class="verdict">Extremely capable engineer but needs sharper focus and stronger market traction to stand out.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built multi-tenant SOC infra from scratch to serve Visa, SoftBank, Infosys et al.</li><li>✦ Led a team at Abacus.ai to process 50TB+/mo and ship 10K daily LLM API calls</li><li>✦ Side projects show rapid end-to-end launches (Homeo-AI with 1K users, resume generator)</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Portfolio is broad but lacks a single clear product direction or deep traction beyond proof-of-concept</li><li>⚠ Core strength is infra; limited evidence of consumer or go-to-market leadership</li><li>⚠ Multiple side projects dilute focus and raise execution follow-through questions</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">30</div>
+    <div class="card-name">
+      <span class="name">Surya Maddula</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:11%;background:#f87171"></div><span class="prob-val" style="color:#f87171">11%</span></div>
+  </div>
+  <div class="verdict">Early technical achievements stand out, but murky traction and potential overextension raise real concerns.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Secured a granted patent in 8 months (record time) with national and international filings</li><li>✦ Architected and shipped a full data pipeline and end-to-end product in just 6 weeks</li><li>✦ Demonstrated cross-stack fluency by combining AI, IoT, and computer vision into one cohesive solution</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No disclosed user growth or revenue to validate real-world impact</li><li>⚠ Resume loaded with broad buzzwords (ML, IoT, electronics) but lacks deep case studies</li><li>⚠ At 18 and holding multiple advisory/resident roles, may struggle to focus and take feedback</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">31</div>
+    <div class="card-name">
+      <span class="name">Nimesh Cheedella</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:11%;background:#f87171"></div><span class="prob-val" style="color:#f87171">11%</span></div>
+  </div>
+  <div class="verdict">Strong builder with deep technical chops but unproven in scaling a highly regulated, complex market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built and shipped a $375K pilot for on-chain energy credits with government partners</li><li>✦ Engineered production-scale GenAI systems at Google and WhatsApp farmer assistant</li><li>✦ Secured a $25K USDC grant and designed Solana-based tokenization infrastructure from scratch</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Pilot success doesn’t prove scalable commercial traction beyond government tests</li><li>⚠ Energy-market tokenization faces heavy regulatory and adoption hurdles</li><li>⚠ Juggling multiple high-demand roles raises commitment and follow-through concerns</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">32</div>
+    <div class="card-name">
+      <span class="name">Ashish Shroti</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:10%;background:#f87171"></div><span class="prob-val" style="color:#f87171">10%</span></div>
+  </div>
+  <div class="verdict">Exceptional technical pedigree but unproven product execution in a saturated edtech market.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Raised ₹17 Lakhs and led IIT-Madras Team Abhyuday to Asia’s No.1 and #11 globally, proving follow-through on complex projects</li><li>✦ At Dexian, shipped agentic AI features rapidly for financial clients, demonstrating end-to-end delivery</li><li>✦ M.Tech research on PINNs and cybersecurity shows deep, non-API-wrapper technical chops</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No live users or measurable traction on the hyper-personalized edtech product yet</li><li>⚠ Edtech personalization is crowded with dominant incumbents and unclear moats</li><li>⚠ Split focus between AI/robotics research and an edtech pivot raises doubts about long-term commitment</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">33</div>
+    <div class="card-name">
+      <span class="name">Vinayak Agarwal</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:10%;background:#f87171"></div><span class="prob-val" style="color:#f87171">10%</span></div>
+  </div>
+  <div class="verdict">Impressive bootstrapped execution but lacks focus and a clear path to scale in a heavy-bar regulatory domain.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Bootstrapped InspireAI to 1k+ users and $10k revenue in 3 months with zero marketing spend</li><li>✦ Delivered full NBFC lending stack in 4 months at 1/5th the cost of legacy vendors</li><li>✦ Iterated daily with 3+ hours of user calls to achieve 2%+ paid conversion early</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Shifting between startups, enterprise sales, lending and energy suggests missing long-term focus</li><li>⚠ 1000 users of a GenAI marketing tool is early proof, not a repeatable, scalable GTM</li><li>⚠ Underestimating regulatory, legal and distribution complexities in energy financing</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">34</div>
+    <div class="card-name">
+      <span class="name">Akshat Saxena</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:10%;background:#f87171"></div><span class="prob-val" style="color:#f87171">10%</span></div>
+  </div>
+  <div class="verdict">Promising operator with real traction but unproven unit economics and potential scalability questions make him a marginal fit.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled Froker to 100K downloads and ₹1Cr GMV demonstrating ability to ship and grow products</li><li>✦ Bootstrapped KineticAge to 200+ customers and ₹10L monthly revenue within 9 months</li><li>✦ Learns from past by prioritizing unit‐economic sustainability over vanity metrics</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Froker shut down due to unsustainable unit economics despite strong top‐line growth</li><li>⚠ KineticAge’s early traction is modest and demands intensive, hard‐to‐scale home care operations</li><li>⚠ Senior home healthcare is crowded with deep‐pocketed incumbents and regulatory hurdles</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">35</div>
+    <div class="card-name">
+      <span class="name">Khushi Agarwal</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:9%;background:#f87171"></div><span class="prob-val" style="color:#f87171">9%</span></div>
+  </div>
+  <div class="verdict">Strong construction execution but unproven as a startup founder with a commoditized idea.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built a computational sun/rain/wind analysis plugin adopted on 30+ projects</li><li>✦ Simultaneously held two full-time roles across India and the UK, accelerating learning</li><li>✦ Now manages a $100M portfolio and 2,000+ team members, showing high operational capacity</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Safety layer for property documents is a crowded, incremental space with entrenched incumbents</li><li>⚠ No clear consumer or revenue traction beyond in-house plugin use</li><li>⚠ Background in large teams may not translate to scrappy startup execution</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">36</div>
+    <div class="card-name">
+      <span class="name">Mukul Sharma</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:9%;background:#f87171"></div><span class="prob-val" style="color:#f87171">9%</span></div>
+  </div>
+  <div class="verdict">Proven operator with deep technical chops but risks spreading too thin and may struggle with focused execution.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled a self-built OTA and B2B travel platform to ₹1Cr+ revenue and 20-person team through direct partnership negotiations</li><li>✦ Developed Xperium, an event-driven CRM merging in-app analytics with automated retention workflows tied to real product signals</li><li>✦ Hands-on expertise from hand-coding end-to-end travel platforms to designing an open AI-powered travel API infrastructure</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Shifting focus from travel APIs to VC deal sourcing raises concerns about domain commitment</li><li>⚠ Open travel API space is crowded with entrenched incumbents like Amadeus and Sabre</li><li>⚠ Solo-founder background and deep technical involvement may impede delegation and scaling management processes</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">37</div>
+    <div class="card-name">
+      <span class="name">Jay Marvaniya</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:8%;background:#f87171"></div><span class="prob-val" style="color:#f87171">8%</span></div>
+  </div>
+  <div class="verdict">Strong technical and commercial chops but uncertain fit for a top-tier accelerator’s growth trajectory.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Delivered ₹5L in revenue from zero-resources web services at 19 without prior playbook</li><li>✦ Drove 70%+ order growth in 3 months by building and deploying an autonomous budget‐allocation tool</li><li>✦ Won top honours and international $10K research grant from 2,600 applicants, showing rare drive and recognition</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Bootstrapped venture revenue is modest scale and unproven repeatability beyond one category</li><li>⚠ Promotional/ads optimizer is mainly spreadsheet logic wrapped in code, limited defensibility</li><li>⚠ Ambitious claims across domains hint at possible overextension and shifting priorities</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">38</div>
+    <div class="card-name">
+      <span class="name">Aman Kumar</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:8%;background:#f87171"></div><span class="prob-val" style="color:#f87171">8%</span></div>
+  </div>
+  <div class="verdict">Strong technical chops but overextended across too many unproven ideas to justify a top-tier spot.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Runs a ₹70-80K/month print-on-demand business demonstrating real revenue traction</li><li>✦ Built a novel 3D visual grounding model using contrastive learning and transformer fusion</li><li>✦ Scaled in-memory multi-tenant BI systems at ThoughtSpot focusing on optimizations and latency</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ AI-native dating app is only half built with no user testing or traction</li><li>⚠ Juggling BI, print-on-demand, trading floor, edtech, and dating projects suggests diluted focus</li><li>⚠ Idea space is crowded with agentic solutions and lacks clear defensibility</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">39</div>
+    <div class="card-name">
+      <span class="name">Chitranshu Wagh</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:8%;background:#f87171"></div><span class="prob-val" style="color:#f87171">8%</span></div>
+  </div>
+  <div class="verdict">Promising cross-functional executor whose generative-AI marketing pipeline impresses but lacks clear business traction or uniqueness for top-tier selection.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built an N8N-driven agent at Stimuler that loops ad performance through Gemini and Veo/Sora/HeyGen to auto-generate and refresh ad creatives end-to-end</li><li>✦ Held product, marketing, and business roles at YC-backed Kluso and during Swiggy’s IPO ramp, showing cross-functional execution in high-stakes environments</li><li>✦ Elected Secretary and head of IIT Madras E-Cell, demonstrating leadership in building and coordinating a large entrepreneurship ecosystem</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No clear metrics on ROI or revenue uplift from the automated marketing engine beyond reduced production time</li><li>⚠ Relies heavily on third-party AI services, raising questions about long-term costs, lock-in, and real technical ownership</li><li>⚠ As a final-year student juggling leadership roles, sports, and music, may struggle to commit the focus needed for an intensive accelerator</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">40</div>
+    <div class="card-name">
+      <span class="name">Sparsh Badjate</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:8%;background:#f87171"></div><span class="prob-val" style="color:#f87171">8%</span></div>
+  </div>
+  <div class="verdict">Outstanding geospatial builder but undifferentiated edtech play and weak early traction limit upside.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Led a ₹1.5 cr government project to reconcile land records with satellite imagery and earned DoLR recognition</li><li>✦ As founding engineer at Terrastack integrated multi-layer geospatial data across seven states</li><li>✦ Cross-domain internships in quant trading and robotics signal strong technical adaptability</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No user traction or revenue metrics provided for the early-stage edtech startup</li><li>⚠ ‘Hyperpersonalized edtech’ is a crowded buzzword with unclear unique insight</li><li>⚠ Sharp pivot from geospatial/finance to edtech raises questions about long-term focus</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">41</div>
+    <div class="card-name">
+      <span class="name">Pranjal Dixit</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:7%;background:#f87171"></div><span class="prob-val" style="color:#f87171">7%</span></div>
+  </div>
+  <div class="verdict">Strong operator track record but lacks the technical depth and unique insight to stand out at this level.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled Blitz Quick Commerce to $1M+ ARR and EBITDA positive in 9 months across 8 cities</li><li>✦ Demonstrated cross-functional agility by owning product, growth, sales, data and HR functions</li><li>✦ Proven ability to launch and scale heavy-ops business rapidly in a competitive market</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No track record of building or shipping proprietary tech—mostly operator roles on existing platforms</li><li>⚠ Idea is undeveloped and enters an already crowded space without clear differentiation</li><li>⚠ Frequent industry switches could signal lack of long-term focus on a single venture</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">42</div>
+    <div class="card-name">
+      <span class="name">Atharva Arya</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:7%;background:#f87171"></div><span class="prob-val" style="color:#f87171">7%</span></div>
+  </div>
+  <div class="verdict">Strong technical pedigree but insufficient traction and a crowded market make this a risky pick.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Maintained and mentored on TARDIS since 2021, merging 200+ PRs and managing critical infrastructure</li><li>✦ Sole‐builder of Soroban Labs AI platform for educational simulations, demonstrating end‐to‐end product realization</li><li>✦ Self‐taught advanced ML techniques to translate astrophysics and education domain expertise into working software</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No clear user traction or revenue disclosed for Soroban Labs after launch</li><li>⚠ EdTech AI simulation space is crowded with well-funded incumbents and few defensible barriers to entry</li><li>⚠ Single founder with simultaneous open‐source commitments may spread focus too thin</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">43</div>
+    <div class="card-name">
+      <span class="name">Harsh Soni</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:7%;background:#f87171"></div><span class="prob-val" style="color:#f87171">7%</span></div>
+  </div>
+  <div class="verdict">Talented engineer but insufficient traction and domain fit make this a risky bet.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built an end-to-end AI interview platform with custom flow engine and infrastructure</li><li>✦ Ran live pilots and iterated rapidly on AI models based on user feedback</li><li>✦ Owned product from prototype to real users without relying on existing frameworks</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No user count or revenue metrics given to validate impact</li><li>⚠ Pivoting into aircraft damage detection without domain expertise</li><li>⚠ Has floated multiple ideas, raising risk of distraction</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">44</div>
+    <div class="card-name">
+      <span class="name">Saksham Aggarwal</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:7%;background:#f87171"></div><span class="prob-val" style="color:#f87171">7%</span></div>
+  </div>
+  <div class="verdict">Strong technical chops but unproven in attaining product-market traction and maintaining focus.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Designed and shipped distributed payment and reconciliation backends in fintech environments.</li><li>✦ Self-taught research workflows to build and run LLM-based pentesting and visual reasoning pipelines.</li><li>✦ Combined deep cybersecurity and AI expertise to drive experimental collaboration at a research lab.</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No visible MVP or customer traction for the property document safety layer.</li><li>⚠ Talk of LLM pentesting and benchmarks is rich in jargon but lacks clear deliverables or published results.</li><li>⚠ Recent pivots from fintech to AI research to property tech suggest unfocused priorities.</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">45</div>
+    <div class="card-name">
+      <span class="name">Himanshu Goyal</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:6%;background:#f87171"></div><span class="prob-val" style="color:#f87171">6%</span></div>
+  </div>
+  <div class="verdict">Strong operator in insurance AI, but his undifferentiated investing concept and domain-hopping raise doubts.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled IrisAgent revenue 4× to $1.5M in under 18 months by integrating AI customer-support agents</li><li>✦ Delivered an AI claims intimation demo in 24h that cut motor claims TAT from 2 weeks to 1 day and won a $100k POC</li><li>✦ Built and shipped 4 products end-to-end from scratch, showing consistent delivery across roles</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No traction or users for his new global investing idea despite past success in insurance</li><li>⚠ Pivoting from AI insurance to fintech suggests shallow domain focus and possible misalignment</li><li>⚠ Self-described ‘high agency’ style with little external feedback risks resistance to coaching</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">46</div>
+    <div class="card-name">
+      <span class="name">Kushagra Yadav</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:6%;background:#f87171"></div><span class="prob-val" style="color:#f87171">6%</span></div>
+  </div>
+  <div class="verdict">Solid growth operator but lacks the deep technical and domain foundation needed for a metabolic intelligence venture.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled Meesho’s Creator Ads channel from pilot to ₹9Cr/month budget in under quarters demonstrating rapid build–ship–learn cycles</li><li>✦ Founded a US e-commerce venture and grew a coaching agency to ₹1Cr+ revenue funded entirely via self-taught poker earnings</li><li>✦ Led a 12-member cross-functional team to automate end-to-end pipeline across Tech, Legal, and Analytics unlocking a new user acquisition lever</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No prior deep-tech or healthcare product shipped; unproven in bringing scientific innovation to market</li><li>⚠ Metabolic intelligence platform is a crowded space absent clear differentiation or domain credentials</li><li>⚠ Track record spans diverse sectors with frequent pivots, suggesting potential distraction and shifting priorities</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">47</div>
+    <div class="card-name">
+      <span class="name">Aditya Yash Raj</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:5%;background:#f87171"></div><span class="prob-val" style="color:#f87171">5%</span></div>
+  </div>
+  <div class="verdict">Impressive hackathon build but insufficient traction and a crowded SME automation market make this a risky pick.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built Zyra end-to-end in a weekend hackathon and earned global honors</li><li>✦ Engineered natural-language-to-on-chain conversion logic for real DeFi actions</li><li>✦ Combined AI, NLP, blockchain and product design rapidly into a working interface</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Only a hackathon prototype with no actual user or revenue metrics</li><li>⚠ Leans heavily on buzzword stack (AI, blockchain, DeFi) without clear differentiation</li><li>⚠ SME automation is crowded; no defensible moat or clear go-to-market plan</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">48</div>
+    <div class="card-name">
+      <span class="name">Hardik Shrivastava</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:5%;background:#f87171"></div><span class="prob-val" style="color:#f87171">5%</span></div>
+  </div>
+  <div class="verdict">Technically impressive with rapid EV traction but high risk from shifting focus and questionable coachability makes the fit shaky.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Led full battery development from concept to certification in 8 months as youngest engineer</li><li>✦ Negotiated a mid-project cell swap to preserve launch timing while planning margin recovery</li><li>✦ Closed 20 EV charging sites with partners, cutting deployment time by 20%</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Frequently shifting focus—left a stable role to start InfraConnect then is now 'exploring ideas'</li><li>⚠ Solution faces competitive and regulatory complexity in land leasing with low defensibility</li><li>⚠ No evidence of scaling a standalone product or team beyond partnerships</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">49</div>
+    <div class="card-name">
+      <span class="name">Deepanshu Sharma</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:3%;background:#f87171"></div><span class="prob-val" style="color:#f87171">3%</span></div>
+  </div>
+  <div class="verdict">Good traction but shallow moat and questionable depth make this a pass.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Scaled AI-driven recruitment product to ₹34L revenue with marquee clients like Indian Army and Aditya Birla</li><li>✦ Onboarded 28,000+ users demonstrating clear market demand for automated hiring</li><li>✦ Executed international AI projects on SP-500 sentiment analysis and NASA satellite data, showing strong ML skills</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ ₹34L revenue in a crowded SAAS segment may not prove scalable unit economics</li><li>⚠ Recruitment AI is saturated with strong incumbents and weak defensibility</li><li>⚠ Claims of deep technical work feel surface-level given shallow in-person depth</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">50</div>
+    <div class="card-name">
+      <span class="name">Anirudh Singh</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:1%;background:#f87171"></div><span class="prob-val" style="color:#f87171">1%</span></div>
+  </div>
+  <div class="verdict">Strong execution background but lacks clear traction and faces significant market and technical uncertainties.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built ASR Aviation platform end-to-end, designing architecture and business model</li><li>✦ Led cross-functional team to launch private jet, helicopter charter and air ambulance services</li><li>✦ Applied deep learning for speech recognition and logistics to simplify high-stakes aviation bookings</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No disclosed customer counts, revenue or growth metrics for ASR Aviation</li><li>⚠ Heavy reliance on AI/ML buzzwords with no published models or benchmarks</li><li>⚠ Aircraft damage detection is crowded, capital-intensive and burdened by certification processes</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">51</div>
+    <div class="card-name">
+      <span class="name">Dhruv Bhandari</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:1%;background:#f87171"></div><span class="prob-val" style="color:#f87171">1%</span></div>
+  </div>
+  <div class="verdict">Strong engineer but lacks startup vision and founder presence</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Built a config-management dashboard at IMC that cut deployment errors by 35% and serves 100+ daily users across global offices</li><li>✦ Implemented Pydantic-driven validation in a live trading pipeline to prevent unsafe deployments</li><li>✦ Demonstrates solid low-latency C++/Python infra chops with real production impact</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ Project is purely internal with no customer acquisition or monetization track record</li><li>⚠ Only experience is as an intern, no evidence of founding or scaling a public product</li><li>⚠ Academic commitments and sports leadership suggest limited runway for a full-time startup</li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="card ">
+  <div class="card-header">
+    <div class="rank-badge ">52</div>
+    <div class="card-name">
+      <span class="name">Tarun A</span>
+      
+      <span class="badge human">In-person</span>
+    </div>
+    <div class="prob-bar-wrap"><div class="prob-bar" style="width:0%;background:#f87171"></div><span class="prob-val" style="color:#f87171">0%</span></div>
+  </div>
+  <div class="verdict">Technically versatile but lacks focused traction or a standout differentiated idea.</div>
+  <div class="scores-row">
+    <div class="score-item">
+      <span class="score-label">Person</span>
+      <span class="dots"><span class="dot green"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Track</span>
+      <span class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot blue"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Idea</span>
+      <span class="dots"><span class="dot purple"></span><span class="dot purple"></span><span class="dot empty"></span><span class="dot empty"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">BS risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+    <div class="score-item">
+      <span class="score-label">Coach risk</span>
+      <span class="dots"><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot red"></span><span class="dot empty"></span></span>
+    </div>
+  </div>
+  <div class="reasons-row">
+    <div class="reasons-col">
+      <div class="reasons-title green-title">Strengths</div>
+      <ul class="reasons-list"><li>✦ Mobilized cross-IIT network to solve a deep blockchain challenge in under a month</li><li>✦ Led end-to-end design and build of a Formula Student race car, demonstrating hardware prototyping chops</li><li>✦ Drove EV and sustainable packaging projects at Ather Energy and ITC, showing domain experience</li></ul>
+    </div>
+    <div class="reasons-col">
+      <div class="reasons-title red-title">Concerns</div>
+      <ul class="reasons-list"><li>⚠ No real users or measurable impact from blockchain or AR/VR prototypes</li><li>⚠ Spreads focus across many techs without evidence of deep mastery</li><li>⚠ Supply chain transparency is overcrowded with undifferentiated solutions</li></ul>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+<script>
+  const allCards = document.querySelectorAll('.card');
+  function filter(type) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    allCards.forEach(c => {
+      const isSel = c.classList.contains('selected');
+      const isHuman = c.querySelector('.badge.human');
+      if (type === 'all') c.style.display = '';
+      else if (type === 'selected') c.style.display = isSel ? '' : 'none';
+      else if (type === 'human') c.style.display = isHuman ? '' : 'none';
+      else if (type === 'inferred') c.style.display = !isHuman ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

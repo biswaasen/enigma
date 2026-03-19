@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceptance Predictions v2.3</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; background: #0f0f12; color: #e4e4e7; min-height: 100vh; }
+    h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .sub { color: #71717a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .summary { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .card { background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 1rem 1.25rem; min-width: 120px; }
+    .card .val { font-size: 1.75rem; font-weight: 700; }
+    .card .label { color: #71717a; font-size: 0.8rem; margin-top: 0.25rem; }
+    .chart-wrap { max-width: 900px; height: 320px; margin-bottom: 2rem; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #27272a; }
+    table { width: 100%; border-collapse: collapse; background: #18181b; }
+    th { text-align: left; padding: 0.75rem 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #71717a; border-bottom: 1px solid #27272a; }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid #27272a; }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover { background: #27272a; }
+    tr.selected { background: rgba(34,197,94,0.12); border-left: 3px solid #22c55e; }
+    .prob { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .prob.high { color: #22c55e; }
+    .prob.low { color: #f87171; }
+    .prob.mid { color: #eab308; }
+    .features { font-size: 0.8rem; color: #71717a; list-style: none; margin: 0; padding: 0; }
+    .features li { padding: 0.15rem 0; }
+    .features li::before { content: "• "; color: #22c55e; }
+    .points { color: #71717a; font-size: 0.85rem; margin-bottom: 1rem; }
+    .points ul { margin: 0.25rem 0 0 1rem; padding: 0; }
+    .points li { margin: 0.2rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Hackathon acceptance predictions</h1>
+  <div class="points">
+    <strong>v2.3</strong>
+    <ul>
+      <li>EF 30% selection (~15)</li>
+      <li>LLM rubric + human scores → features</li>
+      <li>Score = composite only (ranking = what we focus on; model used for top features)</li>
+      <li>Top 15 highlighted</li>
+    </ul>
+  </div>
+  <div class="points">
+    <strong>How we evaluate</strong>
+    <ul>
+      <li><strong>Target:</strong> top 15 by composite (same formula used to blend with model)</li>
+      <li><strong>Composite</strong> = team confidence + in-person signal (or rubric) + depth/coach/vibe + track record</li>
+    </ul>
+  </div>
+  <div class="points">
+    <strong>What we focus on</strong>
+    <ul>
+      <li>In-person: depth vs BS, communication, coachability, energy, founder vibe</li>
+      <li>Track: technical strength, execution speed, product quality, originality</li>
+      <li>Team confidence (when in a team); solo founders ranked by human + track</li>
+    </ul>
+  </div>
+  <div class="summary">
+    <div class="card"><div class="val" id="total">0</div><div class="label">Candidates</div></div>
+    <div class="card"><div class="val" id="selected">0</div><div class="label">Selected (top 15)</div></div>
+    <div class="card"><div class="val" id="high">0</div><div class="label">High (≥0.5)</div></div>
+    <div class="card"><div class="val" id="low">0</div><div class="label">Low (&lt;0.5)</div></div>
+  </div>
+  <div class="chart-wrap"><canvas id="chart"></canvas></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Name</th><th>Acceptance probability</th><th>Top features</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <script>
+    const data = [{"candidate_id":"candidate_1","name":"Aakarshan Saxena","acceptance_probability":0.5282,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_2","name":"Aastha Gupta","acceptance_probability":0.8187,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_3","name":"Aditya Yash Raj","acceptance_probability":0.2042,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_4","name":"Akshat Saxena","acceptance_probability":0.787,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_5","name":"Aman Kumar","acceptance_probability":0.6585,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_6","name":"Aman Pandit","acceptance_probability":0.875,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_7","name":"Anirudh Singh","acceptance_probability":0.8944,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_8","name":"Ashish Shroti","acceptance_probability":0.8204,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_9","name":"Atharva Arya","acceptance_probability":0.8239,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_10","name":"Biswarup Sen","acceptance_probability":0.7447,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_11","name":"Chaitanya Keshri","acceptance_probability":0.7553,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_12","name":"Chitranshu Wagh","acceptance_probability":0.8239,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_13","name":"Deepanshu Sharma","acceptance_probability":0.2095,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_14","name":"Dhruv Bhandari","acceptance_probability":0,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_15","name":"Dhruv Chauhan","acceptance_probability":1,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_16","name":"Dr. Abhinav Ram Aurange","acceptance_probability":0.4331,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_17","name":"Ever Bright Chakma","acceptance_probability":0.6655,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_18","name":"Gauresh Garg","acceptance_probability":0.4454,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_19","name":"Hardik Shrivastava","acceptance_probability":0.8239,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_20","name":"Harsh Chauhan","acceptance_probability":0.8239,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_21","name":"Harsh Solanki","acceptance_probability":0.6813,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_22","name":"Harsh Soni","acceptance_probability":0.7324,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_23","name":"Himanshu Goyal","acceptance_probability":0.8556,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_24","name":"Jay Marvaniya","acceptance_probability":0.9665,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_25","name":"jyoti agrawal","acceptance_probability":0.5035,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_26","name":"Kaushik Kumar","acceptance_probability":0.8415,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_27","name":"Khushi Agarwal","acceptance_probability":0.6778,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_28","name":"Kushagra Yadav","acceptance_probability":0.6989,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_29","name":"Mukul Sharma","acceptance_probability":0.912,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_30","name":"Naveen Venkat","acceptance_probability":0.4366,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_31","name":"Nimay Shah","acceptance_probability":0.4155,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_32","name":"Nimesh Cheedella","acceptance_probability":0.9313,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_33","name":"Omkar Chavan","acceptance_probability":0.6989,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_34","name":"Param Jain","acceptance_probability":0.9806,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_35","name":"Pranjal Dixit","acceptance_probability":0.662,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_36","name":"Priyanka Sahni","acceptance_probability":0.6109,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_37","name":"Riya Kandekar","acceptance_probability":0.2412,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_38","name":"Rohan Prashanth","acceptance_probability":0.4771,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_39","name":"Saarthak Laturiya","acceptance_probability":0.4806,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_40","name":"Saksham Aggarwal","acceptance_probability":0.8768,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_41","name":"Saksham Agrawal","acceptance_probability":0.7095,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_42","name":"Samruddhi Bothara","acceptance_probability":0.662,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_43","name":"Shobhit Khurana","acceptance_probability":0.3644,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_44","name":"Siddansh Bohra","acceptance_probability":0.7271,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_45","name":"Sparsh Badjate","acceptance_probability":0.7324,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_46","name":"Surya Maddula","acceptance_probability":0.8239,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_47","name":"Tarun A","acceptance_probability":0.713,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_48","name":"Tejesh Vaish","acceptance_probability":0.8239,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_49","name":"Vihan Singh","acceptance_probability":0.9208,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_50","name":"Vinayak Agarwal","acceptance_probability":0.8574,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_51","name":"Vishal Agarwal","acceptance_probability":0.7729,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]},{"candidate_id":"candidate_52","name":"Yashraj Shukla","acceptance_probability":0.3063,"top_features":["depth_vs_bs","founder_vibe","originality","team_size","technical_strength"]}];
+    const total = data.length;
+    const SELECT_TOP = 15;
+    const high = data.filter(d => d.acceptance_probability >= 0.5).length;
+    const low = total - high;
+    document.getElementById('total').textContent = total;
+    document.getElementById('selected').textContent = SELECT_TOP;
+    document.getElementById('high').textContent = high;
+    document.getElementById('low').textContent = low;
+    const sorted = [...data].sort((a,b) => b.acceptance_probability - a.acceptance_probability);
+    const labels = sorted.map(d => d.name.length > 18 ? d.name.slice(0,15)+'…' : d.name);
+    const probs = sorted.map(d => d.acceptance_probability);
+    new Chart(document.getElementById('chart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Acceptance probability',
+          data: probs,
+          backgroundColor: probs.map(p => p >= 0.5 ? 'rgba(34,197,94,0.7)' : 'rgba(248,113,113,0.7)'),
+          borderColor: probs.map(p => p >= 0.5 ? '#22c55e' : '#f87171'),
+          borderWidth: 1
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { max: 1, grid: { color: '#27272a' }, ticks: { color: '#71717a' } },
+          y: { grid: { display: false }, ticks: { color: '#a1a1aa', font: { size: 11 } } }
+        }
+      }
+    });
+    const tbody = document.getElementById('tbody');
+    sorted.forEach((d, i) => {
+      const tr = document.createElement('tr');
+      const p = d.acceptance_probability;
+      const pClass = p >= 0.7 ? 'high' : p >= 0.3 ? 'mid' : 'low';
+      if (i < SELECT_TOP) tr.classList.add('selected');
+      const featList = (d.top_features || []).map(f => '<li>' + escapeHtml(f) + '</li>').join('');
+      tr.innerHTML = '<td>' + (i+1) + '</td><td>' + escapeHtml(d.name) + '</td><td class="prob ' + pClass + '">' + (p.toFixed(2)) + '</td><td class="features"><ul>' + featList + '</ul></td>';
+      tbody.appendChild(tr);
+    });
+    function escapeHtml(s) { const div = document.createElement('div'); div.textContent = s; return div.innerHTML; }
+  </script>
+</body>
+</html>

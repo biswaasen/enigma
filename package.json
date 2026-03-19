@@ -1,0 +1,21 @@
+{
+  "name": "enigma1",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hackathon candidate acceptance predictor",
+  "scripts": {
+    "extract": "node scripts/extract-features.js",
+    "train": "python3 scripts/train.py",
+    "predict": "python3 scripts/predict.py",
+    "viz": "node scripts/build-viz.js",
+    "normalize": "node scripts/normalize-candidates.js",
+    "compress": "node scripts/compress-candidates.js",
+    "pipeline": "npm run extract && npm run train && npm run predict"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "csv-stringify": "^6.6.0",
+    "dotenv": "^16.4.5",
+    "openai": "^4.77.0"
+  }
+}
